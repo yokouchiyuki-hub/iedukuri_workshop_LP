@@ -1,0 +1,17 @@
+# ===== 家づくり準備シートLP：表示速度対策（PageSpeed 90点以上用） =====
+
+# HTML / CSS / JS / SVG / JSON を gzip 圧縮
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/x-javascript application/json image/svg+xml
+</IfModule>
+
+# 画像・フォントは7日キャッシュ（同名で差し替える運用のため長くしすぎない）
+<IfModule mod_headers.c>
+  <FilesMatch "\.(webp|jpe?g|png|gif|svg|ico|avif|woff2?|ttf|otf)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  # HTML / PHP は毎回確認（修正がすぐ反映される）
+  <FilesMatch "\.(html?|php)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
