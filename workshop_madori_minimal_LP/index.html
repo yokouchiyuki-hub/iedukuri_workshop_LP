@@ -2583,14 +2583,25 @@ body #fv.mn-sec,body #about.mn-sec,body #cta2.mn-sec,body #safe.mn-sec,body #flo
 .hz-h1 .hand{color:#5E7591}
 .hz-h1 .hand{margin:0 -.38em}
 .hz-h1 .hand .cl-hand-mk{left:.42em;width:calc(100% - .84em);height:.45em;bottom:-.3em;fill:#D4BABF;stroke:none}
-/* 2026-12-07 CTA：button_solid017 を角丸の長方形に・中はパレットの #E1D1C5（茶の線・右下にずらした影・右に「>」） */
-html body .btn-cta.btn-cta{padding-right:44px;color:#543618;font-weight:600;background:#E1D1C5;border:.2rem solid #543618;border-radius:12px;box-shadow:.2rem .2rem 0 .1rem #cccccc;filter:none;transition:.3s ease-in-out}
+/* 2026-12-07 CTA：button_solid017 を角丸の長方形に・中は #F3EFE2（茶の線・右下にずらした影・右に「>」） */
+html body .btn-cta.btn-cta{padding-right:44px;color:#3E2611;font-weight:700;letter-spacing:.08em;background:#F3EFE2;border:.2rem solid #543618;border-radius:12px;box-shadow:.2rem .2rem 0 .1rem #cccccc;filter:none;transition:.3s ease-in-out}
 html body .btn-cta.btn-cta::after{content:"";position:absolute;top:50%;right:20px;bottom:auto;left:auto;width:5px;height:5px;background:none;border-top:3px solid #543618;border-right:3px solid #543618;border-radius:1px;transform:rotate(45deg) translateY(-50%);animation:none;transition:.3s ease-in-out;pointer-events:none}
 html body .btn-cta.btn-cta:active{transform:translate3d(.2rem,.2rem,0);box-shadow:none;transition:all .2s}
 @media(hover:hover){html body .btn-cta.btn-cta:hover{transform:translate3d(.2rem,.2rem,0);box-shadow:none;opacity:1;filter:none;transition:all .2s}}
-html body .btn-cta .btn-txt{color:#543618}
+html body .btn-cta .btn-txt{color:#3E2611;font-size:clamp(16px,4.6vw,19px);font-weight:700;letter-spacing:.08em}
 html body .btn-cta .btn-badge{background:#543618;color:#fff}
 html body .btn-cta .btn-ic{display:none}
+html body .sc .btn-cta.btn-cta{padding:6px 30px 6px 8px;gap:6px}
+html body .sc .btn-cta.btn-cta::after{right:14px}
+html body .sc .btn-cta .btn-txt{font-size:16px;letter-spacing:.04em;white-space:nowrap}
+html body .sc .btn-cta .btn-badge{display:none}
+/* 2026-12-07 CTAの上の一言：＼／を手書きの線に */
+.cta-hand{display:flex;justify-content:center;align-items:center;gap:10px}
+.cta-hand .hl{flex:0 0 12px;width:12px;height:1.35em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;overflow:visible}
+.cta-hand .hl path{vector-effect:non-scaling-stroke}
+.cta-hand-2 .hl{height:2.7em}
+@media(max-width:599px){.mn-sec .cta-hand-2{letter-spacing:0;gap:8px}}
+.cta-hand-txt .ln{display:block}
 </style>
 <!-- LP識別用 dataLayer（GTMでのLP別フィルタリングに使用） -->
 <script>
@@ -2735,7 +2746,7 @@ src="https://www.facebook.com/tr?id=954407957033133&ev=PageView&noscript=1"
       <li><span class="nb">参加無料・</span><span class="nb">事前申込制</span></li>
       <li><span class="nb">家づくり未定・</span><span class="nb">手ぶらOK</span></li>
     </ul>
-    <div class="cta-wrap"><p class="cta-micro"><span class="nb">町田・プリンシパルホーム本社｜</span><span class="nb">所要時間 60〜90分</span></p><a class="btn-cta" href="#form"><span class="btn-badge" aria-hidden="true">無料</span><span class="btn-txt"><span class="nb">参加希望日を</span><span class="nb">選ぶ</span></span><svg class="btn-ic" aria-hidden="true"><use href="#i-pen"/></svg></a><p class="cta-note"><span class="nb">※しつこい営業は一切なし。</span><span class="nb">準備シートと間取りラフは</span><span class="nb">お持ち帰りいただけます。</span></p></div>
+    <div class="cta-wrap"><p class="cta-micro cta-hand cta-hand-2"><svg class="hl" viewBox="0 0 12 30" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2.2 2.4C3.6 7.5 5.4 12.2 6.6 16.1S9 24.6 9.9 27.6"/></svg><span class="cta-hand-txt"><span class="ln">所要時間 60〜90分</span><span class="ln"><span class="nb">開催場所：</span><span class="nb">町田・プリンシパルホーム本社</span></span></span><svg class="hl" viewBox="0 0 12 30" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M9.8 2.4C8.4 7.5 6.6 12.2 5.4 16.1S3 24.6 2.1 27.6"/></svg></p><a class="btn-cta" href="#form"><span class="btn-badge" aria-hidden="true">無料</span><span class="btn-txt"><span class="nb">参加希望日を</span><span class="nb">選ぶ</span></span><svg class="btn-ic" aria-hidden="true"><use href="#i-pen"/></svg></a><p class="cta-note"><span class="nb">※しつこい営業は一切なし。</span><span class="nb">準備シートと間取りラフは</span><span class="nb">お持ち帰りいただけます。</span></p></div>
   </div>
 </section>
 
@@ -2761,7 +2772,7 @@ src="https://www.facebook.com/tr?id=954407957033133&ev=PageView&noscript=1"
 
 <section class="mn-sec" id="cta2">
   <div class="wrap">
-    <div class="cta-wrap"><p class="cta-micro">＼ 毎週 木〜日の4日間開催 ／</p><a class="btn-cta" href="#form"><span class="btn-badge" aria-hidden="true">無料</span><span class="btn-txt"><span class="nb">参加希望日を</span><span class="nb">選ぶ</span></span><svg class="btn-ic" aria-hidden="true"><use href="#i-pen"/></svg></a><p class="cta-note"><span class="nb">※書き込んだ準備シートも、</span><span class="nb">描いた間取りラフも、</span><span class="nb">そのままお持ち帰り！</span></p></div>
+    <div class="cta-wrap"><p class="cta-micro cta-hand"><svg class="hl" viewBox="0 0 12 30" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2.2 2.4C3.6 7.5 5.4 12.2 6.6 16.1S9 24.6 9.9 27.6"/></svg><span class="cta-hand-txt">毎週 木〜日の4日間開催</span><svg class="hl" viewBox="0 0 12 30" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M9.8 2.4C8.4 7.5 6.6 12.2 5.4 16.1S3 24.6 2.1 27.6"/></svg></p><a class="btn-cta" href="#form"><span class="btn-badge" aria-hidden="true">無料</span><span class="btn-txt"><span class="nb">参加希望日を</span><span class="nb">選ぶ</span></span><svg class="btn-ic" aria-hidden="true"><use href="#i-pen"/></svg></a><p class="cta-note"><span class="nb">※書き込んだ準備シートも、</span><span class="nb">描いた間取りラフも、</span><span class="nb">そのままお持ち帰り！</span></p></div>
   </div>
 </section>
 
@@ -2884,7 +2895,7 @@ src="https://www.facebook.com/tr?id=954407957033133&ev=PageView&noscript=1"
     <h2 class="mn-h2 rv"><span class="mn-strip"><span class="nb">「こんな家に住みたい！」を、</span><br><span class="nb">まずは一緒に</span><span class="nb">描いてみませんか？</span></span></h2>
     <p class="mn-closing-tx rv"><span class="nb">まだ何も決まっていなくても</span><span class="nb">大丈夫。</span><br><span class="nb">60〜90分、</span><span class="nb">理想の暮らしを</span><span class="nb">思い描く時間を</span><span class="nb">楽しんでみませんか？</span><br><span class="nb">ついでに家づくりの</span><span class="nb">作戦会議も、</span><span class="nb">気軽にどうぞ！</span></p>
     <img class="mn-cut mn-go rv" src="assets/img/collage/w_go.webp" alt="" width="360" height="685" loading="lazy" decoding="async">
-    <div class="cta-wrap"><p class="cta-micro">＼ 参加無料・事前申し込み制 ／</p><a class="btn-cta" href="#form"><span class="btn-badge" aria-hidden="true">無料</span><span class="btn-txt"><span class="nb">参加希望日を</span><span class="nb">選ぶ</span></span><svg class="btn-ic" aria-hidden="true"><use href="#i-pen"/></svg></a><p class="cta-note"><span class="nb">※手ぶらでOK！</span><span class="nb">所要時間は60〜90分です。</span></p></div>
+    <div class="cta-wrap"><p class="cta-micro cta-hand"><svg class="hl" viewBox="0 0 12 30" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2.2 2.4C3.6 7.5 5.4 12.2 6.6 16.1S9 24.6 9.9 27.6"/></svg><span class="cta-hand-txt">参加無料・事前申し込み制</span><svg class="hl" viewBox="0 0 12 30" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M9.8 2.4C8.4 7.5 6.6 12.2 5.4 16.1S3 24.6 2.1 27.6"/></svg></p><a class="btn-cta" href="#form"><span class="btn-badge" aria-hidden="true">無料</span><span class="btn-txt"><span class="nb">参加希望日を</span><span class="nb">選ぶ</span></span><svg class="btn-ic" aria-hidden="true"><use href="#i-pen"/></svg></a><p class="cta-note"><span class="nb">※手ぶらでOK！</span><span class="nb">所要時間は60〜90分です。</span></p></div>
   </div>
 </section>
 </main>
