@@ -2343,10 +2343,11 @@ body #flow .sec-title,body #info .sec-title{position:absolute;width:1px;height:1
    ・見出し＝手書きキーワード＋グラデの下線＋縦書き英字ラベル ・写真は枠・傾き・影・テープなし
    ・本文のセクションは .mn-*（ヘッダー・フォーム・追従バー・企業情報・フッターは既存のまま）
    ===================================================================== */
-:root{--mn-base:#F7F5F2;--mn-white:#fff;--mn-ink:#3A3A3C;--mn-navy:#2B3250;--mn-mute:#8A8580;--mn-line:#E3DED7;--mn-sky:#DFEAF0;--mn-sand:#F3EADD;--mn-sage:#E1E9DD;--mn-blush:#F2E1DE;--mn-marker:#F6E7A8;--mn-rule:rgba(43,50,80,.2);--mn-grad:linear-gradient(90deg,#EBC3B4,#BCD9CF);--mn-pad:20px}
+/* 2026-12-07 配色：白ベース＋ #F6F2E5 / #EBE0D3 / #E1D1C5 / #D4BABF / #ACBCCC */
+:root{--mn-base:#fff;--mn-white:#fff;--mn-ink:#3A3A3C;--mn-navy:#2B3250;--mn-mute:#8A8580;--mn-line:#EBE0D3;--mn-cream:#F6F2E5;--mn-beige:#EBE0D3;--mn-taupe:#E1D1C5;--mn-rose:#D4BABF;--mn-blue:#ACBCCC;--mn-sky:var(--mn-blue);--mn-sand:var(--mn-cream);--mn-sage:var(--mn-beige);--mn-blush:var(--mn-rose);--mn-marker:var(--mn-taupe);--mn-rule:rgba(43,50,80,.2);--mn-grad:linear-gradient(90deg,#D4BABF,#ACBCCC);--mn-pad:20px}
 @media(min-width:600px){:root{--mn-pad:40px}}
 body main{position:relative;background:var(--mn-base);color:var(--mn-ink)}
-@media(min-width:751px){body{background:var(--mn-base)}body::before{background:var(--mn-base)}}
+@media(min-width:751px){body{background:var(--mn-cream)}body::before{background:var(--mn-cream)}}
 
 /* 左右の案内カード・メニューの差し色 */
 body .side-nav-ttl,body .spm-ttl,body .sc-sub,body .sc-sub rt{color:var(--mn-navy)}
@@ -2367,7 +2368,7 @@ body #fv.mn-sec,body #about.mn-sec,body #cta2.mn-sec,body #safe.mn-sec,body #flo
 #about{--mn-band:var(--mn-sand)}
 #cta2{--mn-pt:56px;--mn-pb:56px}
 #safe{--mn-band:var(--mn-sage)}
-#flow{--mn-band:var(--mn-sky)}
+#flow{--mn-band:var(--mn-taupe)}
 #peek{--mn-band:var(--mn-blush)}
 #access{--mn-band:#fff}
 #info{--mn-band:var(--mn-sand)}
@@ -2425,7 +2426,7 @@ body #fv.mn-sec,body #about.mn-sec,body #cta2.mn-sec,body #safe.mn-sec,body #flo
 .mn-lead{font-family:var(--font-min);font-weight:400;font-size:16px;line-height:2.3;letter-spacing:.14em;color:var(--mn-navy)}
 .mn-lead .ln{display:block}
 .mn-badges{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:28px 0 32px;padding:0;list-style:none}
-.mn-badges li{padding:.3em .6em;background:#fff;font-family:var(--font-min);font-weight:400;font-size:15px;line-height:1.8;letter-spacing:.04em;text-align:left;color:var(--mn-navy)}
+.mn-badges li{padding:.3em .6em;background:var(--mn-cream);font-family:var(--font-min);font-weight:400;font-size:15px;line-height:1.8;letter-spacing:.04em;text-align:left;color:var(--mn-navy)}
 @media(max-width:599px){.mn-lead{font-size:15px;letter-spacing:.1em}}
 @media(min-width:600px){.mn-badges li{font-size:16px;letter-spacing:.08em}}
 
