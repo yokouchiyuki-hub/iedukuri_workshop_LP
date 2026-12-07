@@ -2545,11 +2545,6 @@ body #fv.mn-sec,body #about.mn-sec,body #cta2.mn-sec,body #safe.mn-sec,body #flo
 .js .hz-h1 .hand.mk-draw .cl-hand-mk{clip-path:inset(0 100% 0 0);transition:clip-path 1.1s cubic-bezier(.4,0,.2,1) .2s}
 .js .hz-h1 .hand.mk-draw.drawn .cl-hand-mk{clip-path:inset(0 0 0 0)}
 .hz-fv-en{position:absolute;z-index:3;right:14px;top:20px;margin:0;writing-mode:vertical-rl;font-family:var(--font-en);font-weight:500;font-size:15px;line-height:1;letter-spacing:.2em;color:#fff;text-shadow:0 0 6px rgba(0,0,0,.35)}
-.hz-dots{position:absolute;z-index:4;right:14px;bottom:20px;display:flex;flex-direction:column}
-.hz-dots button{position:relative;display:block;width:28px;height:28px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.hz-dots button::before{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border:1px solid #fff;border-radius:50%;box-sizing:border-box;transition:background .3s}
-.hz-dots button[aria-current="true"]::before{background:#fff}
-.hz-dots button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
 @media(min-width:600px){
   .hz-fv{height:min(calc(100svh - 140px),860px);min-height:560px;max-height:none}
   .mn-fv .hz-slide:first-child img{object-position:50% 40%}
@@ -2561,7 +2556,6 @@ body #fv.mn-sec,body #about.mn-sec,body #cta2.mn-sec,body #safe.mn-sec,body #flo
 .hz-h1 .ln{padding:.1em .6em .1em 16px}
 .hz-h1 .hand{font-family:"Klee One",var(--font-min);font-weight:600;font-size:1.12em;letter-spacing:.02em}
 .hz-fv-en{z-index:2}
-.hz-dots{left:8px;right:auto;top:12px;bottom:auto}
 /* 2026-12-07 呼びかけは女性の顔の横に吹き出しで（しっぽの先＝顔の左端・口の高さ） */
 .mn-fv .hz-person{position:absolute;z-index:3;right:8px;bottom:0;height:50%;aspect-ratio:272/640;pointer-events:none}
 .mn-fv .hz-woman{position:absolute;right:0;bottom:0;width:100%;height:100%;max-width:none;filter:drop-shadow(0 8px 12px rgba(0,0,0,.2))}
@@ -2715,13 +2709,6 @@ src="https://www.facebook.com/tr?id=954407957033133&ev=PageView&noscript=1"
       <img class="hz-bubble" src="assets/img/fv/fv_bubble.svg" width="323" height="161" alt="建売や展示会を見ても なんだかピンとこない「家づくり迷子」の方へ" decoding="async">
     </div>
     <p class="hz-fv-en" aria-hidden="true">PRINCIPAL HOME - MADORI WORKSHOP</p>
-    <div class="hz-dots">
-      <button type="button" aria-label="1枚目の写真を表示" aria-current="true"></button>
-      <button type="button" aria-label="2枚目の写真を表示"></button>
-      <button type="button" aria-label="3枚目の写真を表示"></button>
-      <button type="button" aria-label="4枚目の写真を表示"></button>
-      <button type="button" aria-label="5枚目の写真を表示"></button>
-    </div>
   </div>
   <div class="wrap">
     <p class="mn-lead"><span class="ln"><span class="nb">間取りの知識がなくても</span><span class="nb">大丈夫！</span></span><span class="ln"><span class="nb">準備シートに</span><span class="nb">丸をつけたり、</span><span class="nb">ハウジングアドバイザーと</span><span class="nb">おしゃべりしたり。</span></span><span class="ln"><span class="nb">思い描く理想の暮らしを、</span><span class="nb">その日のうちに</span><span class="nb">「手描きの間取りラフ」に！</span></span><span class="ln"><span class="nb">楽しく間取りを</span><span class="nb">描きながら、</span><span class="nb">ついでに家づくりの</span><span class="nb">作戦会議も</span><span class="nb">してみませんか？</span></span></p>
@@ -4054,7 +4041,7 @@ defer(function(){
 /* FVの写真スライダー：2枚目以降は load 後に読み込み、5.5秒ごとにクロスフェード（reduce-motion・非表示タブでは自動送りしない） */
 (function(){
   var root=document.querySelector('.hz-fv'); if(!root) return;
-  var slides=[].slice.call(root.querySelectorAll('.hz-slide')), dots=[].slice.call(root.querySelectorAll('.hz-dots button'));
+  var slides=[].slice.call(root.querySelectorAll('.hz-slide'));
   var cur=0, timer=null, loaded=false;
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
   function loadRest(){
@@ -4071,13 +4058,11 @@ defer(function(){
     slides.forEach(function(sl){ sl.classList.remove('prev'); });
     var old=slides[cur]; old.classList.remove('on'); old.classList.add('prev');
     slides[n].classList.add('on');
-    dots[cur].removeAttribute('aria-current'); dots[n].setAttribute('aria-current','true');
     cur=n;
     setTimeout(function(){ old.classList.remove('prev'); },1300);
   }
   function stop(){ if(timer){ clearInterval(timer); timer=null; } }
   function start(){ stop(); if(reduce||document.hidden||!loaded) return; timer=setInterval(function(){ show(cur+1); },5500); }
-  dots.forEach(function(d,i){ d.addEventListener('click',function(){ show(i); start(); }); });
   document.addEventListener('visibilitychange',function(){ if(document.hidden) stop(); else start(); });
   function onLoad(){ loadRest(); start(); }
   if(document.readyState==='complete') onLoad(); else window.addEventListener('load',onLoad);
