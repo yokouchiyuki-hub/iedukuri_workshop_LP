@@ -2597,10 +2597,11 @@ html body .sc .btn-cta .btn-txt{font-size:16px;letter-spacing:.04em;white-space:
 html body .sc .btn-cta .btn-badge{display:none}
 /* 2026-12-07 CTAの上の一言：＼／を手書きの線に */
 .cta-hand{display:flex;justify-content:center;align-items:center;gap:10px}
-.cta-hand .hl{flex:0 0 12px;width:12px;height:1.35em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;overflow:visible}
-.cta-hand .hl path{vector-effect:non-scaling-stroke}
-.cta-hand-2 .hl{height:2.7em}
-@media(max-width:599px){.mn-sec .cta-hand-2{letter-spacing:0;gap:8px}}
+/* 線は parts/hukidasisenn_hidari.svg（右は左右反転） */
+.cta-hand .hl{flex:0 0 auto;display:block;width:auto;height:1.5em;max-width:none}
+.cta-hand .hl-r{transform:scaleX(-1)}
+.cta-hand-2 .hl{height:2.9em}
+@media(max-width:599px){.mn-sec .cta-hand-2{letter-spacing:0;gap:6px;margin-left:-14px;margin-right:-14px}}
 .cta-hand-txt .ln{display:block}
 </style>
 <!-- LP識別用 dataLayer（GTMでのLP別フィルタリングに使用） -->
@@ -2746,7 +2747,7 @@ src="https://www.facebook.com/tr?id=954407957033133&ev=PageView&noscript=1"
       <li><span class="nb">参加無料・</span><span class="nb">事前申込制</span></li>
       <li><span class="nb">家づくり未定・</span><span class="nb">手ぶらOK</span></li>
     </ul>
-    <div class="cta-wrap"><p class="cta-micro cta-hand cta-hand-2"><svg class="hl" viewBox="0 0 12 30" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2.2 2.4C3.6 7.5 5.4 12.2 6.6 16.1S9 24.6 9.9 27.6"/></svg><span class="cta-hand-txt"><span class="ln">所要時間 60〜90分</span><span class="ln"><span class="nb">開催場所：</span><span class="nb">町田・プリンシパルホーム本社</span></span></span><svg class="hl" viewBox="0 0 12 30" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M9.8 2.4C8.4 7.5 6.6 12.2 5.4 16.1S3 24.6 2.1 27.6"/></svg></p><a class="btn-cta" href="#form"><span class="btn-badge" aria-hidden="true">無料</span><span class="btn-txt"><span class="nb">参加希望日を</span><span class="nb">選ぶ</span></span><svg class="btn-ic" aria-hidden="true"><use href="#i-pen"/></svg></a><p class="cta-note"><span class="nb">※しつこい営業は一切なし。</span><span class="nb">準備シートと間取りラフは</span><span class="nb">お持ち帰りいただけます。</span></p></div>
+    <div class="cta-wrap"><p class="cta-micro cta-hand cta-hand-2"><img class="hl" src="assets/img/hukidasisen.svg" width="28" height="49" alt="" aria-hidden="true"><span class="cta-hand-txt"><span class="ln">所要時間 60〜90分</span><span class="ln"><span class="nb">開催場所：</span><span class="nb">町田・プリンシパルホーム本社</span></span></span><img class="hl hl-r" src="assets/img/hukidasisen.svg" width="28" height="49" alt="" aria-hidden="true"></p><a class="btn-cta" href="#form"><span class="btn-badge" aria-hidden="true">無料</span><span class="btn-txt"><span class="nb">参加希望日を</span><span class="nb">選ぶ</span></span><svg class="btn-ic" aria-hidden="true"><use href="#i-pen"/></svg></a><p class="cta-note"><span class="nb">※しつこい営業は一切なし。</span><span class="nb">準備シートと間取りラフは</span><span class="nb">お持ち帰りいただけます。</span></p></div>
   </div>
 </section>
 
@@ -2772,7 +2773,7 @@ src="https://www.facebook.com/tr?id=954407957033133&ev=PageView&noscript=1"
 
 <section class="mn-sec" id="cta2">
   <div class="wrap">
-    <div class="cta-wrap"><p class="cta-micro cta-hand"><svg class="hl" viewBox="0 0 12 30" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2.2 2.4C3.6 7.5 5.4 12.2 6.6 16.1S9 24.6 9.9 27.6"/></svg><span class="cta-hand-txt">毎週 木〜日の4日間開催</span><svg class="hl" viewBox="0 0 12 30" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M9.8 2.4C8.4 7.5 6.6 12.2 5.4 16.1S3 24.6 2.1 27.6"/></svg></p><a class="btn-cta" href="#form"><span class="btn-badge" aria-hidden="true">無料</span><span class="btn-txt"><span class="nb">参加希望日を</span><span class="nb">選ぶ</span></span><svg class="btn-ic" aria-hidden="true"><use href="#i-pen"/></svg></a><p class="cta-note"><span class="nb">※書き込んだ準備シートも、</span><span class="nb">描いた間取りラフも、</span><span class="nb">そのままお持ち帰り！</span></p></div>
+    <div class="cta-wrap"><p class="cta-micro cta-hand"><img class="hl" src="assets/img/hukidasisen.svg" width="28" height="49" alt="" aria-hidden="true"><span class="cta-hand-txt">毎週 木〜日の4日間開催</span><img class="hl hl-r" src="assets/img/hukidasisen.svg" width="28" height="49" alt="" aria-hidden="true"></p><a class="btn-cta" href="#form"><span class="btn-badge" aria-hidden="true">無料</span><span class="btn-txt"><span class="nb">参加希望日を</span><span class="nb">選ぶ</span></span><svg class="btn-ic" aria-hidden="true"><use href="#i-pen"/></svg></a><p class="cta-note"><span class="nb">※書き込んだ準備シートも、</span><span class="nb">描いた間取りラフも、</span><span class="nb">そのままお持ち帰り！</span></p></div>
   </div>
 </section>
 
@@ -2895,7 +2896,7 @@ src="https://www.facebook.com/tr?id=954407957033133&ev=PageView&noscript=1"
     <h2 class="mn-h2 rv"><span class="mn-strip"><span class="nb">「こんな家に住みたい！」を、</span><br><span class="nb">まずは一緒に</span><span class="nb">描いてみませんか？</span></span></h2>
     <p class="mn-closing-tx rv"><span class="nb">まだ何も決まっていなくても</span><span class="nb">大丈夫。</span><br><span class="nb">60〜90分、</span><span class="nb">理想の暮らしを</span><span class="nb">思い描く時間を</span><span class="nb">楽しんでみませんか？</span><br><span class="nb">ついでに家づくりの</span><span class="nb">作戦会議も、</span><span class="nb">気軽にどうぞ！</span></p>
     <img class="mn-cut mn-go rv" src="assets/img/collage/w_go.webp" alt="" width="360" height="685" loading="lazy" decoding="async">
-    <div class="cta-wrap"><p class="cta-micro cta-hand"><svg class="hl" viewBox="0 0 12 30" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2.2 2.4C3.6 7.5 5.4 12.2 6.6 16.1S9 24.6 9.9 27.6"/></svg><span class="cta-hand-txt">参加無料・事前申し込み制</span><svg class="hl" viewBox="0 0 12 30" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M9.8 2.4C8.4 7.5 6.6 12.2 5.4 16.1S3 24.6 2.1 27.6"/></svg></p><a class="btn-cta" href="#form"><span class="btn-badge" aria-hidden="true">無料</span><span class="btn-txt"><span class="nb">参加希望日を</span><span class="nb">選ぶ</span></span><svg class="btn-ic" aria-hidden="true"><use href="#i-pen"/></svg></a><p class="cta-note"><span class="nb">※手ぶらでOK！</span><span class="nb">所要時間は60〜90分です。</span></p></div>
+    <div class="cta-wrap"><p class="cta-micro cta-hand"><img class="hl" src="assets/img/hukidasisen.svg" width="28" height="49" alt="" aria-hidden="true"><span class="cta-hand-txt">参加無料・事前申し込み制</span><img class="hl hl-r" src="assets/img/hukidasisen.svg" width="28" height="49" alt="" aria-hidden="true"></p><a class="btn-cta" href="#form"><span class="btn-badge" aria-hidden="true">無料</span><span class="btn-txt"><span class="nb">参加希望日を</span><span class="nb">選ぶ</span></span><svg class="btn-ic" aria-hidden="true"><use href="#i-pen"/></svg></a><p class="cta-note"><span class="nb">※手ぶらでOK！</span><span class="nb">所要時間は60〜90分です。</span></p></div>
   </div>
 </section>
 </main>
