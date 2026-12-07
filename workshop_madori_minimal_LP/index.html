@@ -2361,6 +2361,12 @@ body #fv.mn-sec,body #about.mn-sec,body #cta2.mn-sec,body #safe.mn-sec,body #flo
 #about .mn-kw{font-family:var(--font-min);letter-spacing:.04em}
 #about .mn-h2 .mn-strip{display:inline-block;padding:.7em 1.1em}
 @media(max-width:599px){#about .mn-h2{font-size:16px;letter-spacing:.06em}#about .mn-h2 .mn-strip{padding:.7em .8em}}
+/* 2026-12-07 design-tuner の依頼：「家づくりワークショップとは」を白いボックスに（下線はボックスの内側） */
+#about .mn-kw{padding:.4em .7em .55em;background:var(--mn-white)}
+#about .mn-kw::after{left:.7em;right:.7em;bottom:.35em}
+#about .mn-kw-long{font-size:min(var(--kw),calc((100vw - 40px) / 15))}
+/* 2026-12-07 design-tuner の依頼：ABOUT の見出し下の文（「こんな暮らしがしたい！」…）は白地をなくす */
+#about .mn-h2 .mn-strip{padding:0;background:none}
 #cta2{--mn-pt:56px;--mn-pb:56px}
 #safe{--mn-band:var(--mn-sage)}
 #flow{--mn-band:var(--mn-taupe)}
