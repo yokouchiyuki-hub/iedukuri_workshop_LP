@@ -2539,10 +2539,6 @@ body #fv.mn-sec,body #about.mn-sec,body #cta2.mn-sec,body #safe.mn-sec,body #flo
 .hz-slide.on img,.hz-slide.prev img{animation:hzZoom 7.5s ease-out forwards}
 @keyframes hzZoom{from{transform:scale(1)}to{transform:scale(1.06)}}
 .hz-fv-copy{position:absolute;z-index:3;left:16px;right:40px;bottom:28px}
-.hz-call{margin:0 0 8px;font-family:"Yusei Magic",var(--font-hand);font-weight:400;color:#97605a;line-height:1.6}
-.hz-call .s,.hz-call .m{display:table;margin-top:4px;padding:.08em .5em;background:#fff;white-space:nowrap;letter-spacing:.06em}
-.hz-call .s{font-size:14.5px}
-.hz-call .m{font-size:16.5px}
 .hz-h1{margin:0;font-family:var(--font-min);font-weight:400;font-size:var(--hz-h1,18px);line-height:1.75;letter-spacing:.12em;color:var(--mn-navy);text-align:left}
 .hz-h1 .ln{display:table;margin-top:6px;padding:.1em .5em;background:#fff;white-space:nowrap}
 .hz-h1 .hand{position:relative;isolation:isolate;display:inline-block;font-family:"Yusei Magic",var(--font-hand);font-size:1.15em;line-height:1.2;letter-spacing:0;color:#ed8234}
@@ -2558,23 +2554,22 @@ body #fv.mn-sec,body #about.mn-sec,body #cta2.mn-sec,body #safe.mn-sec,body #flo
   .hz-fv{height:min(calc(100svh - 140px),860px);min-height:560px;max-height:none}
   .mn-fv .hz-slide:first-child img{object-position:50% 40%}
   .hz-fv-copy{left:32px;bottom:40px;right:56px}
-  .hz-call .s{font-size:18px}
-  .hz-call .m{font-size:20px}
   .hz-h1{font-size:var(--hz-h1,30px);letter-spacing:.16em}
 }
 /* FV（2026-12-06 ラフ）：呼びかけ画像を右上がりに・コピー枠を左端に付ける・右に人物 */
 .hz-fv-copy{left:0;right:auto;bottom:28px;z-index:4;max-width:calc(100% - 12px)}
 .hz-h1 .ln{padding:.1em .6em .1em 16px}
 .hz-h1 .hand{font-family:"Klee One",var(--font-min);font-weight:600;font-size:1.12em;letter-spacing:.02em}
-.hz-call{width:min(60vw,240px);margin:0 0 16px 14px;padding:9px 13px 8px;background:rgba(255,255,255,.94);box-shadow:0 6px 16px rgba(0,0,0,.14);transform:rotate(-4deg);transform-origin:0 100%}
-.hz-call img{display:block;width:100%;height:auto}
 .hz-fv-en{z-index:2}
 .hz-dots{left:8px;right:auto;top:12px;bottom:auto}
-.mn-fv .hz-woman{position:absolute;z-index:3;right:8px;bottom:0;width:auto;height:50%;max-width:none;pointer-events:none;filter:drop-shadow(0 8px 12px rgba(0,0,0,.2))}
+/* 2026-12-07 呼びかけは女性の顔の横に吹き出しで（しっぽの先＝顔の左端・口の高さ） */
+.mn-fv .hz-person{position:absolute;z-index:3;right:8px;bottom:0;height:50%;aspect-ratio:272/640;pointer-events:none}
+.mn-fv .hz-woman{position:absolute;right:0;bottom:0;width:100%;height:100%;max-width:none;filter:drop-shadow(0 8px 12px rgba(0,0,0,.2))}
+.mn-fv .hz-bubble{position:absolute;right:calc(64% + 2px);top:12%;width:222px;max-width:none;height:auto;transform:translateY(-44%);filter:drop-shadow(0 4px 8px rgba(0,0,0,.18))}
 @media(min-width:600px){
   .hz-h1 .ln{padding-left:32px}
-  .hz-call{width:320px;margin:0 0 22px 30px;padding:12px 18px 11px}
-  .mn-fv .hz-woman{right:6%;height:min(72%,490px)}
+  .mn-fv .hz-person{right:6%;height:min(72%,490px)}
+  .mn-fv .hz-bubble{width:300px}
 }
 @media(prefers-reduced-motion:reduce){
   .hz-slide.on img,.hz-slide.prev img{animation:none}
@@ -2713,10 +2708,12 @@ src="https://www.facebook.com/tr?id=954407957033133&ev=PageView&noscript=1"
       <div class="hz-slide"><picture><source media="(min-width:600px)" data-srcset="assets/img/fv/slide5_pc.webp" width="1500" height="1000"><img data-src="assets/img/fv/slide5_sp.webp" width="720" height="1280" alt="リビングから続くウッドデッキで、テーブルを囲んでくつろぐ夫婦" decoding="async"></picture></div>
     </div>
     <div class="hz-fv-copy">
-      <p class="hz-call"><img src="assets/img/fv/fv_call.svg" width="474" height="168" alt="建売や展示会を見ても なんだかピンとこない「家づくり迷子」の方へ" decoding="async"></p>
       <h1 class="hz-h1"><span class="ln"><span class="nb">たった1日で</span></span><span class="ln"><span class="nb">理想の<span class="hand mk-draw">「間取りラフ」<svg class="cl-hand-mk" viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M5 15 C38 10 70 17 104 13 S168 9 195 13"/><path class="t" d="M14 19 C60 16 120 20 186 16"/></svg></span>が描ける♪</span></span><span class="ln"><span class="nb">家づくり</span><span class="nb">ワークショップ</span></span></h1>
     </div>
-    <img class="hz-woman" src="assets/img/fv/fv_woman2_640.webp" srcset="assets/img/fv/fv_woman2_640.webp 272w, assets/img/fv/fv_woman2_1200.webp 509w" sizes="(min-width:600px) 210px, 140px" width="272" height="640" alt="" decoding="async">
+    <div class="hz-person">
+      <img class="hz-woman" src="assets/img/fv/fv_woman2_640.webp" srcset="assets/img/fv/fv_woman2_640.webp 272w, assets/img/fv/fv_woman2_1200.webp 509w" sizes="(min-width:600px) 210px, 140px" width="272" height="640" alt="" decoding="async">
+      <img class="hz-bubble" src="assets/img/fv/fv_bubble.webp" width="646" height="322" alt="建売や展示会を見ても なんだかピンとこない「家づくり迷子」の方へ" decoding="async">
+    </div>
     <p class="hz-fv-en" aria-hidden="true">PRINCIPAL HOME - MADORI WORKSHOP</p>
     <div class="hz-dots">
       <button type="button" aria-label="1枚目の写真を表示" aria-current="true"></button>
