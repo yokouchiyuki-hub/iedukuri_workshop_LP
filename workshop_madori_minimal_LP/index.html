@@ -2366,6 +2366,7 @@ body #fv.mn-sec,body #about.mn-sec,body #cta2.mn-sec,body #safe.mn-sec,body #flo
 #about .mn-kw::after{display:none}  /* 2026-12-07 design-tuner の依頼で下線なし */
 #about .mn-kw-em{color:var(--mn-hand-color)}  /* 「家づくりワークショップ」だけ FV の「間取りラフ」と同じ色 */
 #about .mn-kw-long{font-size:min(var(--kw),calc((100vw - 40px) / 15))}
+@media(min-width:600px){#about .mn-kw-long{font-size:30px}}  /* 2026-12-07 design-tuner の依頼で PC は 30px */
 /* 2026-12-07 design-tuner の依頼：ABOUT の見出し下の文（「こんな暮らしがしたい！」…）は白地をなくす */
 #about .mn-h2 .mn-strip{padding:0;background:none}
 #about .mn-h2{text-align:center}  /* 2026-12-07 design-tuner の依頼で中央揃え */
