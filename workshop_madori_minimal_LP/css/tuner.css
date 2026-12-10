@@ -1,1 +1,32 @@
-/* design-tuner が書き出す個別調整ファイル。手で編集しない */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200..900&display=swap");
+/* design-tuner: このファイルは調整パネルが自動で書き換えます。
+   デザイナーさんがブラウザで調整した値です。AI は勝手に消したり戻したりしないでください。
+   本体CSSへ統合するときは design-tuner/AI.md の「統合」の手順に従ってください。
+   「dt-auto」のコメントは、デザイナーさんの操作を見た目に反映するためにパネルが自動で付けた指定です（note が意図）。 */
+
+
+@media (min-width: 600px) {
+  span.nb.mn-wave.mk-draw:nth-of-type(10) > svg.cl-hand-mk {
+    /* dt-delete: {"at":"2026-12-10T07:31:52.676Z"} */
+    display: none !important;
+  }
+  #peek > div.wrap > header.mn-head.rv.in {
+    min-height: 38px !important;
+  }
+  #peek {
+    min-height: 1119px !important;
+    padding-bottom: 40px !important;
+  }
+  #peek > div.wrap {
+    min-height: 849px !important;
+  }
+  div.mn-safe-media.rv.in > figure.acc-movie > video.acc-video {
+    /* dt-delete: {"at":"2026-12-10T07:37:17.357Z"} */
+    display: none !important;
+  }
+  body > img {
+    /* dt-move: {"vw":1920,"x":-61,"y":0} */
+    scale: -1 1 !important;
+    translate: -61px 0px !important;
+  }
+}
