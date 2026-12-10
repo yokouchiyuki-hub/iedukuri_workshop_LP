@@ -2385,7 +2385,7 @@ body #fv.mn-sec,body #about.mn-sec,body #cta2.mn-sec,body #safe.mn-sec,body #flo
   #about{--mn-pt:70px;--mn-pb:70px}  /* 2026-12-07 design-tuner の依頼で上 120→70px／2026-12-10 下も 70px */
   #safe{--mn-pt:70px}  /* 2026-12-07 design-tuner の依頼で 120→70px */
   #cta2{--mn-pt:64px;--mn-pb:64px}
-  #peek{--mn-top:121px;--mn-pt:127px;--mn-pb:60px}  /* 2026-12-10 design-tuner の依頼で背景色を上から121pxの位置から・上127px／下60px（パネルの min-height・translate と同じ見た目を余白で） */
+  #peek{--mn-top:88px;--mn-pt:140px;--mn-pb:60px}  /* 2026-12-10 design-tuner の依頼で背景色を上から88pxの位置から・上140px／下60px（2026-12-10 再調整）（パネルの min-height・translate と同じ見た目を余白で） */
   #faq{--mn-top:232px}
   #closing{--mn-top:0px;--mn-pt:120px}
 }
@@ -2455,7 +2455,7 @@ body #fv.mn-sec,body #about.mn-sec,body #cta2.mn-sec,body #safe.mn-sec,body #flo
 .mn-sec:is(#peek,#safe,#flow,#access,#info,#faq) .mn-kw{font-family:var(--font-min);letter-spacing:.04em;margin-left:calc(var(--mn-pad) * -1);padding:.4em .7em .4em var(--mn-pad);background:var(--mn-white);color:var(--mn-hand-color)}
 .mn-sec:is(#peek,#safe,#flow,#access,#info,#faq) .mn-kw::after{display:none}
 @media(min-width:600px){.mn-sec:is(#peek,#safe,#flow,#access,#info,#faq) .mn-kw{font-size:30px}}
-@media(min-width:600px){#peek .mn-kw{translate:0 -57px}}  /* 2026-12-10 design-tuner の依頼で「家づくりワークショップとは」と同じ高さ（セクション上端から70px） */
+@media(min-width:600px){#peek .mn-label{margin-top:-85px;margin-bottom:85px}}  /* 2026-12-10 design-tuner の依頼：見出しの位置（帯の境目に真ん中がかかる）。文字だけずらすと選択枠と文字がずれるので、見出しごと上げて下を同じだけあける */
 #peek .mn-kw{position:relative}#peek .mn-kw::before{content:"";position:absolute;top:-2px;right:-2px;bottom:-2px;left:0;border:2px solid #f0d79a;border-left:0;pointer-events:none}  /* 2026-12-10 design-tuner の依頼で白い枠のすぐ外に線（すき間なし。背景 #fdefcd と同じ色だと見えないため、同じ系統で少し濃いオレンジ #f0d79a。左はページの端に付いているので上・右・下だけ） */  /* 2026-12-10 design-tuner の依頼でパネルで確定（16px 下へ） */
 @media(min-width:600px){#peek .mn-peek-tx,.mn-sec#peek .mn-peek-tx .mn-h2,.mn-sec#peek .mn-peek-tx .mn-h2 .mn-strip,#peek .mn-peek-tx .mn-pre{text-align:center}}  /* 2026-12-10 design-tuner の依頼で PC は見出し文・説明文を中央揃え */
 #peek .mn-peek-tx .mn-h2{margin:0 0 26px}
