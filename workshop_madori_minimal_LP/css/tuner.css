@@ -5,15 +5,3 @@
    「dt-auto」のコメントは、デザイナーさんの操作を見た目に反映するためにパネルが自動で付けた指定です（note が意図）。 */
 
 
-@media (min-width: 600px) {
-  #peek > div.wrap > header.mn-head.rv.in {
-    min-height: 38px !important;
-  }
-  #peek {
-    min-height: 1119px !important;
-    padding-bottom: 40px !important;
-  }
-  #peek > div.wrap {
-    min-height: 849px !important;
-  }
-}
