@@ -2455,7 +2455,9 @@ body #fv.mn-sec,body #about.mn-sec,body #cta2.mn-sec,body #safe.mn-sec,body #flo
 .mn-sec:is(#peek,#safe,#flow,#access,#info,#faq) .mn-kw{font-family:var(--font-min);letter-spacing:.04em;margin-left:calc(var(--mn-pad) * -1);padding:.4em .7em .4em var(--mn-pad);background:var(--mn-white);color:var(--mn-hand-color)}
 .mn-sec:is(#peek,#safe,#flow,#access,#info,#faq) .mn-kw::after{display:none}
 @media(min-width:600px){.mn-sec:is(#peek,#safe,#flow,#access,#info,#faq) .mn-kw{font-size:30px}}
-@media(min-width:600px){#peek .mn-kw{translate:0 16px}}  /* 2026-12-10 design-tuner の依頼でパネルで確定（16px 下へ） */
+@media(min-width:600px){#peek .mn-kw{translate:0 16px}}
+#peek .mn-kw{position:relative}#peek .mn-kw::before{content:"";position:absolute;top:-7px;right:-7px;bottom:-7px;left:0;border:2px solid #f0d79a;border-left:0;pointer-events:none}  /* 2026-12-10 design-tuner の依頼で白い枠の外に線（背景 #fdefcd と同じ色だと見えないため、同じ系統で少し濃いオレンジ #f0d79a。左はページの端に付いているので上・右・下だけ） */  /* 2026-12-10 design-tuner の依頼でパネルで確定（16px 下へ） */
+@media(min-width:600px){#peek .mn-peek-tx,.mn-sec#peek .mn-peek-tx .mn-h2,.mn-sec#peek .mn-peek-tx .mn-h2 .mn-strip,#peek .mn-peek-tx .mn-pre{text-align:center}}  /* 2026-12-10 design-tuner の依頼で PC は見出し文・説明文を中央揃え */
 #peek .mn-peek-tx .mn-h2{margin:0 0 26px}
 /* 2026-12-10 design-tuner の依頼で「夢をカタチに」（手書き文字の画像）を「当日使うアイテム」の上に。PC は白い帯の中・左から約24%のあたり */
 .mn-peek-catch{display:block;width:200px;height:auto;margin:0 0 12px}
@@ -2825,7 +2827,7 @@ src="https://www.facebook.com/tr?id=954407957033133&ev=PageView&noscript=1"
     <img class="mn-peek-catch" src="assets/img/yumewokatatini-2.png" alt="夢をカタチに" width="855" height="176" loading="lazy" decoding="async">
     -->
     <header class="mn-head rv"><p class="mn-label"><span class="mn-kw">当日使うアイテム</span><span class="mn-en">ITEM</span></p></header>
-    <div class="mn-peek-tx rv"><h2 class="mn-h2"><span class="mn-strip"><span class="nb">丸をつけたり、</span><span class="nb">書き込んだり。</span><br><span class="nb">わが家だけの</span><span class="nb">家づくりガイドになる</span><br><span class="nb">「家づくり作戦会議</span> <span class="nb">準備シート」</span></span></h2><p class="mn-pre"><span class="nb">質問に答えていくだけで、</span><span class="nb">好きな暮らしや</span><span class="nb">大切にしたいことが</span><span class="nb">見えてくる一冊。</span><br><span class="nb">分からないところは</span><span class="nb">空欄のままでOK！</span></p></div>
+    <div class="mn-peek-tx rv"><h2 class="mn-h2"><span class="mn-strip"><span class="nb">丸をつけたり、</span><span class="nb">書き込んだり。</span><br><span class="nb">わが家だけの</span><span class="nb">家づくりガイドになる</span><br><span class="nb">「家づくり作戦会議</span> <span class="nb">準備シート」</span></span></h2><p class="mn-pre"><span class="nb">質問に答えていくだけで、</span><br><span class="nb">好きな暮らしや</span><span class="nb">大切にしたいことが</span><span class="nb">見えてくる一冊。</span><br><span class="nb">分からないところは</span><span class="nb">空欄のままでOK！</span></p></div>
     <div class="mn-sheets rv">
       <img class="cv" src="assets/img/sheet_cover.webp" alt="家づくり作戦会議 準備シートの表紙" width="595" height="842" loading="lazy" decoding="async">
       <img class="p1" src="assets/img/sheet_page1.webp" alt="準備シートの中のページ（STEP1）" width="1191" height="842" loading="lazy" decoding="async">
