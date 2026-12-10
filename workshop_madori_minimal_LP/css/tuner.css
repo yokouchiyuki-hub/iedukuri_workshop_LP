@@ -6,10 +6,6 @@
 
 
 @media (min-width: 600px) {
-  span.nb.mn-wave.mk-draw:nth-of-type(10) > svg.cl-hand-mk {
-    /* dt-delete: {"at":"2026-12-10T07:31:52.676Z"} */
-    display: none !important;
-  }
   #peek > div.wrap > header.mn-head.rv.in {
     min-height: 38px !important;
   }
@@ -19,14 +15,5 @@
   }
   #peek > div.wrap {
     min-height: 849px !important;
-  }
-  div.mn-safe-media.rv.in > figure.acc-movie > video.acc-video {
-    /* dt-delete: {"at":"2026-12-10T07:37:17.357Z"} */
-    display: none !important;
-  }
-  body > img {
-    /* dt-move: {"vw":1920,"x":-61,"y":0} */
-    scale: -1 1 !important;
-    translate: -61px 0px !important;
   }
 }
