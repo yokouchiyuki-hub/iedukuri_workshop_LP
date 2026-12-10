@@ -2454,7 +2454,9 @@ body #fv.mn-sec,body #about.mn-sec,body #cta2.mn-sec,body #safe.mn-sec,body #flo
 .mn-sec:is(#peek,#safe,#flow,#access,#info,#faq) .mn-kw{font-family:var(--font-min);letter-spacing:.04em;margin-left:calc(var(--mn-pad) * -1);padding:.4em .7em .4em var(--mn-pad);background:var(--mn-white);color:var(--mn-hand-color)}
 .mn-sec:is(#peek,#safe,#flow,#access,#info,#faq) .mn-kw::after{display:none}
 @media(min-width:600px){.mn-sec:is(#peek,#safe,#flow,#access,#info,#faq) .mn-kw{font-size:30px}}
-@media(min-width:600px){#peek .mn-kw{translate:0 -70px}}  /* 2026-12-10 design-tuner の依頼で PC は「当日使うアイテム」を 70px 上へ */
+@media(min-width:600px){#peek .mn-kw{translate:0 -70px}}
+#peek .mn-peek-tx .mn-h2{margin:0 0 26px}  /* 2026-12-10 見出し文を header の外へ出したので、ITEM との間隔・本文との間隔は元の26pxのまま */
+@media(min-width:600px){#peek .wrap{display:flex;flex-direction:column}#peek .mn-head{order:0}#peek .mn-sheets{order:1;margin-top:0}#peek .mn-peek-tx{order:2;margin-top:36px}#peek .mn-quote{order:3}#peek .mn-pills{order:4}}  /* 2026-12-10 design-tuner の依頼で PC は文と準備シートの画像の位置を入れ替え（画像が先） */  /* 2026-12-10 design-tuner の依頼で PC は「当日使うアイテム」を 70px 上へ */
 .mn-sec:is(#peek,#safe,#flow,#access,#info,#faq) .mn-h2 .mn-strip{padding:0;background:none}
 .mn-sec:is(#peek,#safe,#flow,#access,#info,#faq) .mn-h2,.mn-sec:is(#peek,#safe,#flow,#access,#info,#faq) .mn-h2 .mn-strip{font-size:var(--mn-fs-lead);letter-spacing:var(--mn-ls-lead);text-align:left}
 @media(min-width:600px){#about .mn-ck-ttl{font-size:22px}}  /* 2026-12-10 design-tuner の依頼で PC は 22px */
@@ -2781,7 +2783,7 @@ src="https://www.facebook.com/tr?id=954407957033133&ev=PageView&noscript=1"
 
 <section class="mn-sec" id="about">
   <div class="wrap">
-    <header class="mn-head rv"><p class="mn-label"><span class="mn-kw mn-kw-long"><span class="mn-kw-em">家づくりワークショップ</span>とは</span><span class="mn-en">ABOUT</span></p><h2 class="mn-h2"><span class="mn-strip"><span class="nb">「こんな暮らしがしたい！」を、</span><br><span class="nb">おしゃべりしながら</span><span class="nb">間取りに。</span><br><span class="nb">気軽に楽しめて、</span><br><span class="nb">「私たちの理想の家」が分かる</span><br><span class="nb">体験型ワークショップです。</span><br><span class="nb">ワークショップで使用したシートは</span><br><span class="nb">お持ち帰りいただけます。</span></span></h2><img class="mn-about-guide" src="assets/img/about_guide.webp" alt="" width="360" height="540" loading="lazy" decoding="async"></header>
+    <header class="mn-head rv"><p class="mn-label"><span class="mn-kw mn-kw-long"><span class="mn-kw-em">家づくりワークショップ</span>とは</span><span class="mn-en">ABOUT</span></p><h2 class="mn-h2"><span class="mn-strip"><span class="nb">「こんな暮らしがしたい！」を、</span><br><span class="nb">おしゃべりしながら</span><span class="nb">間取りに。</span><br><br><span class="nb">知識も準備もいりません。</span><br><span class="nb">丸をつけたり、</span><span class="nb">自由に描いたり。</span><br><span class="nb">楽しみながら</span><br><span class="nb">「私たちの理想の家」が見えてくる</span><br><span class="nb">体験型ワークショップです。</span><br><br><span class="nb">書き込んだシートは、</span><br><span class="nb">そのままお持ち帰りいただけます！</span></span></h2><img class="mn-about-guide" src="assets/img/about_guide.webp" alt="" width="360" height="540" loading="lazy" decoding="async"></header>
     <img class="mn-ph sq r off mn-about-ph rv" src="assets/img/fv/fv02_750.webp" srcset="assets/img/fv/fv02_750.webp 750w, assets/img/fv/fv02_1080.webp 1080w" sizes="(max-width:750px) 100vw, 640px" alt="木のテーブルで「家づくり作戦会議 準備シート」の冊子を手に持っているところ" width="750" height="1333" loading="lazy" decoding="async">
     <div class="mn-about-ck rv">
       <p class="mn-ck-ttl"><span class="nb">こんなモヤモヤ、</span><span class="nb">ありませんか？</span></p>
@@ -2804,8 +2806,8 @@ src="https://www.facebook.com/tr?id=954407957033133&ev=PageView&noscript=1"
 <!-- 2026-12-10 design-tuner の依頼で「当日使うアイテム」を ABOUT の直後へ移動 -->
 <section class="mn-sec" id="peek">
   <div class="wrap">
-    <header class="mn-head rv"><p class="mn-label"><span class="mn-kw">当日使うアイテム</span><span class="mn-en">ITEM</span></p><h2 class="mn-h2"><span class="mn-strip"><span class="nb">丸をつけたり、</span><span class="nb">書き込んだり。</span><br><span class="nb">わが家だけの</span><span class="nb">家づくりガイドになる</span><br><span class="nb">「家づくり作戦会議</span> <span class="nb">準備シート」</span></span></h2></header>
-    <p class="mn-pre rv"><span class="nb">質問に答えていくだけで、</span><span class="nb">好きな暮らしや</span><span class="nb">大切にしたいことが</span><span class="nb">見えてくる一冊。</span><br><span class="nb">分からないところは</span><span class="nb">空欄のままでOK！</span></p>
+    <header class="mn-head rv"><p class="mn-label"><span class="mn-kw">当日使うアイテム</span><span class="mn-en">ITEM</span></p></header>
+    <div class="mn-peek-tx rv"><h2 class="mn-h2"><span class="mn-strip"><span class="nb">丸をつけたり、</span><span class="nb">書き込んだり。</span><br><span class="nb">わが家だけの</span><span class="nb">家づくりガイドになる</span><br><span class="nb">「家づくり作戦会議</span> <span class="nb">準備シート」</span></span></h2><p class="mn-pre"><span class="nb">質問に答えていくだけで、</span><span class="nb">好きな暮らしや</span><span class="nb">大切にしたいことが</span><span class="nb">見えてくる一冊。</span><br><span class="nb">分からないところは</span><span class="nb">空欄のままでOK！</span></p></div>
     <div class="mn-sheets rv">
       <img class="cv" src="assets/img/sheet_cover.webp" alt="家づくり作戦会議 準備シートの表紙" width="595" height="842" loading="lazy" decoding="async">
       <img class="p2" src="assets/img/sheet_page2.webp" alt="準備シートの中のページ（STEP2）" width="1191" height="842" loading="lazy" decoding="async">
