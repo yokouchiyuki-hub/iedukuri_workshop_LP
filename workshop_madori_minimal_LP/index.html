@@ -2446,6 +2446,12 @@ body #fv.mn-sec,body #about.mn-sec,body #cta2.mn-sec,body #safe.mn-sec,body #flo
 .mn-about-ck{margin-top:48px}
 /* 2026-12-10 design-tuner の依頼：ABOUT のチェックリスト。見出しは中央、各項目は白い枠の中、チェックは線の四角の中 */
 #about .mn-ck-ttl{text-align:center}
+/* 2026-12-10 design-tuner の依頼：ABOUT（家づくりワークショップとは）と同じ見出しの見せ方を、ほかのセクションにも */
+.mn-sec:is(#peek,#safe,#flow,#access,#info,#faq) .mn-kw{font-family:var(--font-min);letter-spacing:.04em;margin-left:calc(var(--mn-pad) * -1);padding:.4em .7em .4em var(--mn-pad);background:var(--mn-white);color:var(--mn-hand-color)}
+.mn-sec:is(#peek,#safe,#flow,#access,#info,#faq) .mn-kw::after{display:none}
+@media(min-width:600px){.mn-sec:is(#peek,#safe,#flow,#access,#info,#faq) .mn-kw{font-size:30px}}
+.mn-sec:is(#peek,#safe,#flow,#access,#info,#faq) .mn-h2 .mn-strip{padding:0;background:none}
+.mn-sec:is(#peek,#safe,#flow,#access,#info,#faq) .mn-h2,.mn-sec:is(#peek,#safe,#flow,#access,#info,#faq) .mn-h2 .mn-strip{font-size:var(--mn-fs-lead);letter-spacing:var(--mn-ls-lead);text-align:left}
 @media(min-width:600px){#about .mn-ck-ttl{font-size:22px}}  /* 2026-12-10 design-tuner の依頼で PC は 22px */
 #about .mn-checks{display:grid;gap:10px;border:0}
 #about .mn-checks li{align-items:center;padding:14px 16px;border:0;background:var(--mn-white)}
