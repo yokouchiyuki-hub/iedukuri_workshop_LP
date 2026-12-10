@@ -2455,8 +2455,8 @@ body #fv.mn-sec,body #about.mn-sec,body #cta2.mn-sec,body #safe.mn-sec,body #flo
 .mn-sec:is(#peek,#safe,#flow,#access,#info,#faq) .mn-kw{font-family:var(--font-min);letter-spacing:.04em;margin-left:calc(var(--mn-pad) * -1);padding:.4em .7em .4em var(--mn-pad);background:var(--mn-white);color:var(--mn-hand-color)}
 .mn-sec:is(#peek,#safe,#flow,#access,#info,#faq) .mn-kw::after{display:none}
 @media(min-width:600px){.mn-sec:is(#peek,#safe,#flow,#access,#info,#faq) .mn-kw{font-size:30px}}
-@media(min-width:600px){#peek .mn-kw{translate:0 16px}}
-#peek .mn-kw{position:relative}#peek .mn-kw::before{content:"";position:absolute;top:-7px;right:-7px;bottom:-7px;left:0;border:2px solid #f0d79a;border-left:0;pointer-events:none}  /* 2026-12-10 design-tuner の依頼で白い枠の外に線（背景 #fdefcd と同じ色だと見えないため、同じ系統で少し濃いオレンジ #f0d79a。左はページの端に付いているので上・右・下だけ） */  /* 2026-12-10 design-tuner の依頼でパネルで確定（16px 下へ） */
+@media(min-width:600px){#peek .mn-kw{translate:0 -57px}}  /* 2026-12-10 design-tuner の依頼で「家づくりワークショップとは」と同じ高さ（セクション上端から70px） */
+#peek .mn-kw{position:relative}#peek .mn-kw::before{content:"";position:absolute;top:-2px;right:-2px;bottom:-2px;left:0;border:2px solid #f0d79a;border-left:0;pointer-events:none}  /* 2026-12-10 design-tuner の依頼で白い枠のすぐ外に線（すき間なし。背景 #fdefcd と同じ色だと見えないため、同じ系統で少し濃いオレンジ #f0d79a。左はページの端に付いているので上・右・下だけ） */  /* 2026-12-10 design-tuner の依頼でパネルで確定（16px 下へ） */
 @media(min-width:600px){#peek .mn-peek-tx,.mn-sec#peek .mn-peek-tx .mn-h2,.mn-sec#peek .mn-peek-tx .mn-h2 .mn-strip,#peek .mn-peek-tx .mn-pre{text-align:center}}  /* 2026-12-10 design-tuner の依頼で PC は見出し文・説明文を中央揃え */
 #peek .mn-peek-tx .mn-h2{margin:0 0 26px}
 /* 2026-12-10 design-tuner の依頼で「夢をカタチに」（手書き文字の画像）を「当日使うアイテム」の上に。PC は白い帯の中・左から約24%のあたり */
