@@ -2456,7 +2456,10 @@ body #fv.mn-sec,body #about.mn-sec,body #cta2.mn-sec,body #safe.mn-sec,body #flo
 .mn-sec:is(#peek,#safe,#flow,#access,#info,#faq) .mn-kw::after{display:none}
 @media(min-width:600px){.mn-sec:is(#peek,#safe,#flow,#access,#info,#faq) .mn-kw{font-size:30px}}
 @media(min-width:600px){#peek .mn-kw{translate:0 -70px}}
-#peek .mn-peek-tx .mn-h2{margin:0 0 26px}  /* 2026-12-10 見出し文を header の外へ出したので、ITEM との間隔・本文との間隔は元の26pxのまま */
+#peek .mn-peek-tx .mn-h2{margin:0 0 26px}
+/* 2026-12-10 design-tuner の依頼で「夢をカタチに」（手書き文字の画像）を「当日使うアイテム」の上に。PC は白い帯の中・左から約24%のあたり */
+.mn-peek-catch{display:block;width:200px;height:auto;margin:0 0 12px}
+@media(min-width:751px){#peek .mn-peek-catch{position:absolute;left:calc(24% - 120px);top:-123px;width:240px;margin:0}}  /* 2026-12-10 見出し文を header の外へ出したので、ITEM との間隔・本文との間隔は元の26pxのまま */
 @media(min-width:600px){#peek .wrap{display:flex;flex-direction:column}#peek .mn-head{order:0}#peek .mn-sheets{order:1;margin-top:0}#peek .mn-peek-tx{order:2;margin-top:36px}#peek .mn-quote{order:3}#peek .mn-pills{order:4}}  /* 2026-12-10 design-tuner の依頼で PC は文と準備シートの画像の位置を入れ替え（画像が先） */  /* 2026-12-10 design-tuner の依頼で PC は「当日使うアイテム」を 70px 上へ */
 .mn-sec:is(#peek,#safe,#flow,#access,#info,#faq) .mn-h2 .mn-strip{padding:0;background:none}
 .mn-sec:is(#peek,#safe,#flow,#access,#info,#faq) .mn-h2,.mn-sec:is(#peek,#safe,#flow,#access,#info,#faq) .mn-h2 .mn-strip{font-size:var(--mn-fs-lead);letter-spacing:var(--mn-ls-lead);text-align:left}
@@ -2818,6 +2821,7 @@ src="https://www.facebook.com/tr?id=954407957033133&ev=PageView&noscript=1"
 <!-- 2026-12-10 design-tuner の依頼で「当日使うアイテム」を ABOUT の直後へ移動 -->
 <section class="mn-sec" id="peek">
   <div class="wrap">
+    <img class="mn-peek-catch" src="assets/img/yumewokatatini.png" alt="夢をカタチに" width="855" height="176" loading="lazy" decoding="async">
     <header class="mn-head rv"><p class="mn-label"><span class="mn-kw">当日使うアイテム</span><span class="mn-en">ITEM</span></p></header>
     <div class="mn-peek-tx rv"><h2 class="mn-h2"><span class="mn-strip"><span class="nb">丸をつけたり、</span><span class="nb">書き込んだり。</span><br><span class="nb">わが家だけの</span><span class="nb">家づくりガイドになる</span><br><span class="nb">「家づくり作戦会議</span> <span class="nb">準備シート」</span></span></h2><p class="mn-pre"><span class="nb">質問に答えていくだけで、</span><span class="nb">好きな暮らしや</span><span class="nb">大切にしたいことが</span><span class="nb">見えてくる一冊。</span><br><span class="nb">分からないところは</span><span class="nb">空欄のままでOK！</span></p></div>
     <div class="mn-sheets rv">
