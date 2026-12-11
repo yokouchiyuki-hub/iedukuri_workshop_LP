@@ -2351,7 +2351,8 @@ body .sc-check{color:var(--mn-navy)}
 
 /* ===== セクション：上は地の色、見出しの途中からパステル帯 ===== */
 .mn-sec{--mn-band:var(--mn-base);position:relative;padding:var(--mn-pt) 0 var(--mn-pb);font-size:var(--mn-fs-body);font-weight:500;line-height:var(--mn-lh);letter-spacing:var(--mn-ls);color:var(--mn-ink)}
-body #fv.mn-sec,body #about.mn-sec,body #cta2.mn-sec,body #cta3.mn-sec,body #safe.mn-sec,body #flow.mn-sec,body #peek.mn-sec,body #access.mn-sec,body #info.mn-sec,body #faq.mn-sec,body #closing.mn-sec{background:linear-gradient(var(--mn-base) 0 var(--mn-top),var(--mn-band) 0)}
+body #fv.mn-sec,body #about.mn-sec,body #cta2.mn-sec,body #cta3.mn-sec,body #safe.mn-sec,body #flow.mn-sec,body #peek.mn-sec,body #access.mn-sec,body #info.mn-sec,body #faq.mn-sec,body #company.mn-sec,body #closing.mn-sec{background:linear-gradient(var(--mn-base) 0 var(--mn-top),var(--mn-band) 0)}
+#company{--mn-band:var(--mn-sand);--mn-kw-line:var(--mn-cream)}#company .mn-label .mn-kw{color:var(--mn-navy)}#company .mn-kw-sub{color:var(--mn-hand-color)}#company .mn-co-lead{margin:26px 0 0;line-height:2;color:var(--mn-ink)}#company .mn-co-badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:28px 0 0;padding:0;list-style:none}#company .mn-co-badges li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:14px 6px;border:1px solid var(--mn-navy);border-radius:8px;background:var(--mn-white);text-align:center;color:var(--mn-navy)}#company .mn-co-badges small{font-size:15px;line-height:1.5}#company .mn-co-badges b{font-size:28px;font-weight:500;line-height:1.3;letter-spacing:.02em}#company .mn-co-badges b.sm{font-size:20px}#company .mn-co-badges .u{margin-left:2px;font-size:15px}#company .mn-co-photo{display:block;width:100%;height:auto;margin:28px 0 0;border-radius:6px}#company .mn-co-info{margin-top:32px}#company .mn-co-info dt{font-weight:700}#company .mn-co-info dd{font-size:15px;line-height:1.9}@media(max-width:599px){#company .mn-co-badges b{font-size:22px}#company .mn-co-badges b.sm{font-size:16px}#company .mn-co-badges li{padding:12px 4px}}  /* 2026-12-11 design-tuner の依頼で、企業情報をほかのセクションと同じデザインに（見出し・帯・線の箱・表） */
 .mn-sec .wrap{position:relative;padding:0 var(--mn-pad)}
 .mn-sec img{display:block;max-width:100%;height:auto;border-radius:0}
 .mn-sec .nb{display:inline-block}
@@ -2569,7 +2570,7 @@ body #fv.mn-sec,body #about.mn-sec,body #cta2.mn-sec,body #cta3.mn-sec,body #saf
 .mn-acc svg{flex:none;width:44px;height:44px;fill:none;stroke:var(--mn-navy);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .mn-acc span{font-weight:500;color:var(--mn-navy)}
 .mn-venue{margin:32px 0 0}
-#access .acc-row{margin-top:32px}#access .acc-addr .mn-venue{margin:0}#access .mn-venue b{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px;text-decoration-color:var(--mn-navy)}#access .acc-gmap{margin-top:16px;height:220px;overflow:hidden;border-radius:6px;background:#e9e5df}#access .acc-gmap iframe{display:block;width:100%;height:100%;border:0}#access .acc-row .acc-movie{margin-top:28px}@media(min-width:600px){#access{--mn-pb:0px}body #cta3{--mn-pt:42px;--mn-pb:1px}#info{--mn-pt:65px;--mn-top:98px;--mn-pb:62px}#info .mn-info>div:first-of-type{border-top:0}#info .mn-info dt{font-weight:700}#faq .mn-label{text-align:center}#faq .mn-label .mn-kw{margin-left:0;padding-left:21px;color:#8a7f6b}#faq .mn-label .mn-kw::before{left:-2px;border-left:2px solid var(--mn-kw-line)}#access .acc-map{font-size:15px}#access .acc-row{margin-top:60px;display:grid;grid-template-columns:1fr 300px;gap:28px;align-items:start}#access .acc-addr{display:flex;flex-direction:column;height:calc(300px * 16 / 9)}#access .acc-gmap{flex:1;height:auto}#access .acc-row .acc-movie{margin:0}}  /* 2026-12-11 design-tuner の依頼で、動画の左に住所と小さい地図（高さは動画に合わせる）。スマホは縦に 住所→地図→動画 */
+#access .acc-row{margin-top:32px}#access .acc-addr .mn-venue{margin:0}#access .mn-venue b{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px;text-decoration-color:var(--mn-navy)}#access .acc-gmap{margin-top:16px;height:220px;overflow:hidden;border-radius:6px;background:#e9e5df}#access .acc-gmap iframe{display:block;width:100%;height:100%;border:0}#access .acc-row .acc-movie{margin-top:28px}@media(min-width:600px){#access{--mn-pb:0px}body #cta3{--mn-pt:42px;--mn-pb:1px}#info{--mn-pt:65px;--mn-top:98px;--mn-pb:62px}#info .mn-info>div:first-of-type{border-top:0}#info .mn-info dt{font-weight:700}#faq .mn-label{text-align:center}#faq .mn-label .mn-kw{margin-left:0;padding-left:21px;color:#8a7f6b}#faq .mn-label .mn-kw::before{left:-2px;border-left:2px solid var(--mn-kw-line)}body #info .mn-label .mn-kw,body #info .mn-label .mn-kw-sub{color:#8a7f6b}#access .acc-map{font-size:15px}#access .acc-row{margin-top:60px;display:grid;grid-template-columns:1fr 300px;gap:28px;align-items:start}#access .acc-addr{display:flex;flex-direction:column;height:calc(300px * 16 / 9)}#access .acc-gmap{flex:1;height:auto}#access .acc-row .acc-movie{margin:0}}  /* 2026-12-11 design-tuner の依頼で、動画の左に住所と小さい地図（高さは動画に合わせる）。スマホは縦に 住所→地図→動画 */
 .mn-venue b{font-weight:500;color:var(--mn-navy)}
 .mn-venue a{color:var(--mn-navy);text-decoration:underline;text-underline-offset:3px}
 .mn-access-ph{margin-top:32px}
@@ -2981,31 +2982,27 @@ src="https://www.facebook.com/tr?id=954407957033133&ev=PageView&noscript=1"
   </div>
 </section>
 
-<section class="sec bg-white co" id="company">
-  <span class="roof roof-white" aria-hidden="true"></span>
+<section class="mn-sec" id="company">
   <div class="wrap">
-    <header class="sec-head co-ttl rv"><p class="sec-label"><span class="sl-en"><b>COMPANY</b><i class="sl-rule" aria-hidden="true"><s></s><svg viewBox="0 0 13.37 14.42"><polyline points="13.37 .75 4.04 13.92"/></svg><s></s></i></span><span class="sl-ja">企業情報</span></p><h2 class="sec-title">プリンシパルホーム</h2></header>
-    <p class="rv ph"><span class="nb">町田で生まれて</span><span class="nb">22年以上。</span><span class="nb">東京・神奈川で、</span><span class="nb">これまでに</span><span class="nb">2,000棟以上の</span><span class="nb">家づくりを</span><span class="nb">お手伝いしてきました。</span></p>
-    <div class="about-badges rv">
-      <div class="badge"><small><span class="nb">町田市で</span><span class="nb">生まれて</span></small><b><span class="nb">22</span><span class="u">年以上</span></b></div>
-      <div class="badge"><small>累計引渡数</small><b><span class="nb">2,000</span><span class="u">棟以上</span></b></div>
-      <div class="badge"><small>施工エリア</small><b class="sm"><span class="nb">東京</span><span class="nb">神奈川</span></b></div>
-    </div>
-    <div class="co-photo"><img src="assets/img/about_us.webp" alt="プリンシパルホームのモデルハウスの外観写真" width="750" height="500" loading="lazy" decoding="async"></div>
-    <div class="co-detail">
-      <h3>企業情報</h3>
-      <dl class="co-dl">
-        <dt>会社名</dt><dd>株式会社 プリンシパルホーム</dd>
-        <dt>所在地</dt><dd><strong>【本社】</strong><br>〒194-0012 <span class="nb"><a href="https://maps.app.goo.gl/MEjYuYZ5FmELgLDJ6" target="_blank" rel="noopener" aria-label="本社の地図（Googleマップ・別のタブで開きます）" style="text-decoration:underline;text-underline-offset:3px">東京都町田市金森3丁目23-11</a></span><br>TEL：042-706-8386<br>（代表）FAX：042-706-8387<br><br><strong>【横浜支店】</strong><br>〒231-0011 横浜市中区太田町4丁目48番地川島ビル5階<br>TEL：045-227-7557<br>（代表）FAX：045-227-7558<br><br><strong>【シカゴ支社】</strong><br>Principal Home U.S.A. Inc.,<br>6127 South University Avenue Ste 110B<br>Chicago, IL 60637<br>TEL：312-593-8591<br><br><strong>【京都事業推進室】</strong><br>〒612-8445 京都府京都市伏見区竹田浄菩提院町195<br>https://re-kyu.jp/</dd>
-        <dt>設立</dt><dd>平成16年12月1日</dd>
-        <dt>資本金</dt><dd>9,500万円</dd>
-        <dt>代表者</dt><dd>代表取締役 玉井 圭</dd>
-        <dt>事業内容</dt><dd>土木及び建築工事の施工/設計・監理及び請負／住宅の増改築/建替え及び住宅リフォーム／不動産の売買/仲介/賃貸/管理及び鑑定評価に関する事業／不動産の有効利用に関するコンサルタント業務／損害保険代理業</dd>
-        <dt>免許番号</dt><dd>【建設業許可】東京都知事（特-8）第162397号<br>【宅建業免許】国土交通大臣（3）<span class="nb">第8714号</span><br>【一級建築士事務所登録】東京都知事登録第67412号</dd>
-        <dt>加盟団体</dt><dd>公益社団法人全国宅地建物取引業協会会員/公益社団法人東京都宅地建物取引業協会会員/公益社団法人首都圏不動産公正取引協議会加盟/住宅保証機構株式会社/財団法人神奈川県建築安全協会</dd>
-        <dt>委託研究</dt><dd>研究題目「換気量と結露についての分析」<br>より快適な住まいづくりを目指し平成26年5月21日より<br>学校法人神奈川大学様に上記研究を委託しております。</dd>
-      </dl>
-    </div>
+    <header class="mn-head nojp rv"><p class="mn-label"><span class="mn-kw">企業<span class="mn-kw-sub">情報</span></span><span class="mn-en">COMPANY</span></p></header>
+    <p class="mn-co-lead rv"><span class="nb">町田で生まれて</span><span class="nb">22年以上。</span><span class="nb">東京・神奈川で、</span><span class="nb">これまでに</span><span class="nb">2,000棟以上の</span><span class="nb">家づくりを</span><span class="nb">お手伝いしてきました。</span></p>
+    <ul class="mn-co-badges rv">
+      <li><small><span class="nb">町田市で</span><span class="nb">生まれて</span></small><b>22<span class="u">年以上</span></b></li>
+      <li><small>累計引渡数</small><b>2,000<span class="u">棟以上</span></b></li>
+      <li><small>施工エリア</small><b class="sm"><span class="nb">東京・</span><span class="nb">神奈川</span></b></li>
+    </ul>
+    <img class="mn-co-photo rv" src="assets/img/about_us.webp" alt="プリンシパルホームのモデルハウスの外観写真" width="750" height="500" loading="lazy" decoding="async">
+    <dl class="mn-info mn-co-info rv">
+      <div><dt>会社名</dt><dd>株式会社 プリンシパルホーム</dd></div>
+      <div><dt>所在地</dt><dd><strong>【本社】</strong><br>〒194-0012 <span class="nb"><a href="https://maps.app.goo.gl/MEjYuYZ5FmELgLDJ6" target="_blank" rel="noopener" aria-label="本社の地図（Googleマップ・別のタブで開きます）" style="text-decoration:underline;text-underline-offset:3px">東京都町田市金森3丁目23-11</a></span><br>TEL：042-706-8386<br>（代表）FAX：042-706-8387<br><br><strong>【横浜支店】</strong><br>〒231-0011 横浜市中区太田町4丁目48番地川島ビル5階<br>TEL：045-227-7557<br>（代表）FAX：045-227-7558<br><br><strong>【シカゴ支社】</strong><br>Principal Home U.S.A. Inc.,<br>6127 South University Avenue Ste 110B<br>Chicago, IL 60637<br>TEL：312-593-8591<br><br><strong>【京都事業推進室】</strong><br>〒612-8445 京都府京都市伏見区竹田浄菩提院町195<br>https://re-kyu.jp/</dd></div>
+      <div><dt>設立</dt><dd>平成16年12月1日</dd></div>
+      <div><dt>資本金</dt><dd>9,500万円</dd></div>
+      <div><dt>代表者</dt><dd>代表取締役 玉井 圭</dd></div>
+      <div><dt>事業内容</dt><dd>土木及び建築工事の施工/設計・監理及び請負／住宅の増改築/建替え及び住宅リフォーム／不動産の売買/仲介/賃貸/管理及び鑑定評価に関する事業／不動産の有効利用に関するコンサルタント業務／損害保険代理業</dd></div>
+      <div><dt>免許番号</dt><dd>【建設業許可】東京都知事（特-8）第162397号<br>【宅建業免許】国土交通大臣（3）<span class="nb">第8714号</span><br>【一級建築士事務所登録】東京都知事登録第67412号</dd></div>
+      <div><dt>加盟団体</dt><dd>公益社団法人全国宅地建物取引業協会会員/公益社団法人東京都宅地建物取引業協会会員/公益社団法人首都圏不動産公正取引協議会加盟/住宅保証機構株式会社/財団法人神奈川県建築安全協会</dd></div>
+      <div><dt>委託研究</dt><dd>研究題目「換気量と結露についての分析」<br>より快適な住まいづくりを目指し平成26年5月21日より<br>学校法人神奈川大学様に上記研究を委託しております。</dd></div>
+    </dl>
   </div>
 </section>
 
