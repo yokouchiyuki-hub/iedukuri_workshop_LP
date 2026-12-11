@@ -2351,7 +2351,7 @@ body .sc-check{color:var(--mn-navy)}
 
 /* ===== セクション：上は地の色、見出しの途中からパステル帯 ===== */
 .mn-sec{--mn-band:var(--mn-base);position:relative;padding:var(--mn-pt) 0 var(--mn-pb);font-size:var(--mn-fs-body);font-weight:500;line-height:var(--mn-lh);letter-spacing:var(--mn-ls);color:var(--mn-ink)}
-body #fv.mn-sec,body #about.mn-sec,body #cta2.mn-sec,body #safe.mn-sec,body #flow.mn-sec,body #peek.mn-sec,body #access.mn-sec,body #info.mn-sec,body #faq.mn-sec,body #closing.mn-sec{background:linear-gradient(var(--mn-base) 0 var(--mn-top),var(--mn-band) 0)}
+body #fv.mn-sec,body #about.mn-sec,body #cta2.mn-sec,body #cta3.mn-sec,body #safe.mn-sec,body #flow.mn-sec,body #peek.mn-sec,body #access.mn-sec,body #info.mn-sec,body #faq.mn-sec,body #closing.mn-sec{background:linear-gradient(var(--mn-base) 0 var(--mn-top),var(--mn-band) 0)}
 .mn-sec .wrap{position:relative;padding:0 var(--mn-pad)}
 .mn-sec img{display:block;max-width:100%;height:auto;border-radius:0}
 .mn-sec .nb{display:inline-block}
@@ -2372,7 +2372,7 @@ body #fv.mn-sec,body #about.mn-sec,body #cta2.mn-sec,body #safe.mn-sec,body #flo
 /* 2026-12-07 design-tuner の依頼：FV下の「間取りの知識がなくても〜」と同じ文字サイズ・字間、見出しの文字の頭にそろえて左揃え */
 #about .mn-h2,#about .mn-h2 .mn-strip{font-size:var(--mn-fs-lead);letter-spacing:var(--mn-ls-lead);text-align:left}
 @media(min-width:600px){#about .mn-h2 .mn-strip{padding-top:10.6px}}  /* 2026-12-07 依頼で 7px 上へ（17.6→10.6） */
-#cta2{--mn-pt:56px;--mn-pb:56px}
+#cta2,#cta3{--mn-pt:56px;--mn-pb:56px}
 #safe{--mn-band:#d4ebd0}  /* 2026-12-10 design-tuner の依頼で「安心のお約束」の背景を #d4ebd0 に */
 #flow{--mn-band:#ffdeb9}  /* 2026-12-11 design-tuner の依頼で「当日の流れ」の背景を #ffdeb9 に */
 #peek{--mn-band:#fdefcd}  /* 2026-12-10 design-tuner の依頼で「当日使うアイテム」の背景をピンク→ #fdefcd */
@@ -2384,7 +2384,7 @@ body #fv.mn-sec,body #about.mn-sec,body #cta2.mn-sec,body #safe.mn-sec,body #flo
   #fv{--mn-pt:0px;--mn-pb:60px}  /* 2026-12-07 design-tuner の依頼で 104→60px */
   #about{--mn-pt:70px;--mn-pb:40px}  /* 2026-12-07 design-tuner の依頼で上 120→70px／2026-12-10 下も 70px／2026-12-11 下を 40px に */
   #safe{--mn-pt:46px;--mn-top:0px;--mn-pb:0px;min-height:948px}  /* 2026-12-07 design-tuner の依頼で 120→70px／2026-12-10 パネルで 0px に・緑の帯もいちばん上から→見出しを上から46pxに（下の内容もいっしょに下げる） */ ／2026-12-11 下の余白 0・高さ 972px
-  #cta2{--mn-pt:50px;--mn-pb:50px}  /* 2026-12-10 design-tuner の依頼でパネルで確定（元 64px→55→50px） */
+  #cta2,#cta3{--mn-pt:50px;--mn-pb:50px}  /* 2026-12-10 design-tuner の依頼でパネルで確定（元 64px→55→50px） */
   #peek{--mn-top:88px;--mn-pt:140px;--mn-pb:60px}  /* 2026-12-10 design-tuner の依頼で背景色を上から88pxの位置から・上140px／下60px（2026-12-10 再調整）（パネルの min-height・translate と同じ見た目を余白で） */
   #faq{--mn-top:232px}
   #closing{--mn-top:0px;--mn-pt:120px}
@@ -2930,6 +2930,13 @@ src="https://www.facebook.com/tr?id=954407957033133&ev=PageView&noscript=1"
       <video class="acc-video" src="assets/movie/route_busstop.mp4" poster="assets/movie/route_busstop_poster.webp" width="540" height="960" muted playsinline loop controls preload="none" aria-label="南中学校前バス停からプリンシパルホームまでの道のりの動画"></video>
       <figcaption><span class="nb">神奈中バス「南中学校前」から</span><span class="nb">プリンシパルホームまでの道のりです</span></figcaption>
     </figure>
+  </div>
+</section>
+
+<!-- 2026-12-11 design-tuner の依頼でアクセスの下にCTA -->
+<section class="mn-sec" id="cta3">
+  <div class="wrap">
+    <div class="cta-wrap"><p class="cta-micro cta-hand"><img class="hl" src="assets/img/hukidasisen.svg" width="28" height="49" alt="" aria-hidden="true"><span class="cta-hand-txt">毎週 木〜日の4日間開催</span><img class="hl hl-r" src="assets/img/hukidasisen.svg" width="28" height="49" alt="" aria-hidden="true"></p><a class="btn-cta" href="#form"><span class="btn-badge" aria-hidden="true">無料</span><span class="btn-txt"><span class="nb">参加希望日を</span><span class="nb">選ぶ</span></span><svg class="btn-ic" aria-hidden="true"><use href="#i-pen"/></svg></a><p class="cta-note"><span class="ln">※しつこい営業は一切なし</span><span class="ln"><span class="nb">※準備シートと間取りラフは</span><span class="nb">お持ち帰りいただけます</span></span></p></div>
   </div>
 </section>
 
