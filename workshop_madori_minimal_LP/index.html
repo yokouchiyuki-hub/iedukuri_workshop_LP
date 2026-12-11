@@ -2493,7 +2493,7 @@ body #fv.mn-sec,body #about.mn-sec,body #cta2.mn-sec,body #safe.mn-sec,body #flo
 .mn-safe-media figure.acc-movie .acc-video{max-width:none}
 .mn-safe-media .mn-cut{position:relative;flex:0 1 38%;max-width:200px;margin-left:-8%}
 @media(max-width:599px){#safe .mn-safe-media .mn-cut{flex:1 1 100%;width:100%;max-width:none;margin-left:0}}  /* 2026-12-11 動画をどの画面幅でも削除したので、スマホは写真を全幅に */
-@media(min-width:600px){#safe .wrap{display:flex;flex-direction:column}#safe .mn-head{order:0;position:relative;z-index:1}#safe .mn-safe-media{order:1;position:relative;z-index:0;margin:-18px 0 0 -5px}#safe .mn-checks{order:2;margin-top:4px}#safe .mn-safe-end{order:3}.mn-safe-media .mn-cut{flex:none;width:679px;height:446px;max-width:none;margin-left:0;object-fit:cover;object-position:50% 0%;translate:0 -38px;transform:translate(-47.5px,-2.3px) scale(1.14);transform-origin:50% 50%;clip-path:inset(29.4px 0px 25.4px 83.4px)}}  /* 2026-12-10 design-tuner の依頼：写真を photo-28-2 に差し替え／PCは見出しに少し重ねて 679×446（上から73px）、見出しは写真の上の階層、チェックの文章は写真の下40pxから／写真の中の切り取り（114%に拡大・位置）もパネルどおりに固定 */
+@media(min-width:600px){#safe .wrap{display:flex;flex-direction:column;padding-bottom:40px}#safe .mn-head{order:0;position:relative;z-index:1}#safe .mn-safe-media{order:1;position:relative;z-index:0;margin:-18px 0 0 -5px}#safe .mn-checks{order:2;margin-top:4px}#safe .mn-safe-end{order:3}.mn-safe-media .mn-cut{flex:none;width:679px;height:446px;max-width:none;margin-left:0;object-fit:cover;object-position:50% 0%;translate:0 -38px;transform:translate(-47.5px,-2.3px) scale(1.14);transform-origin:50% 50%;clip-path:inset(29.4px 0px 25.4px 83.4px)}}  /* 2026-12-10 design-tuner の依頼：写真を photo-28-2 に差し替え／PCは見出しに少し重ねて 679×446（上から73px）、見出しは写真の上の階層、チェックの文章は写真の下40pxから／写真の中の切り取り（114%に拡大・位置）もパネルどおりに固定 */
 .mn-sec .acc-video{display:block;width:100%;height:auto;aspect-ratio:9/16;border:0;border-radius:0;box-shadow:none;background:#e9e5df}
 .mn-safe-end{margin-top:36px;font-family:var(--font-min);font-weight:400;font-size:var(--mn-fs-sub);line-height:2.1;letter-spacing:.12em;color:var(--mn-navy);text-align:center}  /* 2026-12-11 design-tuner の依頼で中央揃え */
 
@@ -2512,6 +2512,33 @@ body #fv.mn-sec,body #about.mn-sec,body #cta2.mn-sec,body #safe.mn-sec,body #flo
 .mn-stepno b{font-weight:500;font-size:var(--mn-fs-num);letter-spacing:.06em}
 .mn-step .mn-ph{margin-top:20px}
 .mn-note{margin-top:44px;color:var(--mn-mute);letter-spacing:.06em}
+/* 2026-12-11 design-tuner の依頼で「ワークショップの流れ」を作り直し */
+#flow .mn-time{display:block;max-width:420px;margin:30px auto 0;padding:14px 16px;background:var(--mn-white);border:2px solid currentColor;border-radius:10px;text-align:center}
+#flow .mn-time-lb{font-size:15px}
+#flow .mn-time b{margin-left:.5em}
+#flow .mn-time .nb{display:block;margin-top:2px;font-size:15px}
+#flow .mn-flow-lead{margin:20px 0 0;text-align:center;line-height:2;color:var(--mn-navy)}
+#flow .fl-wh{background:#fff;padding:.1em .2em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#flow .fl-mk{background-image:linear-gradient(transparent 62%,#ffdeb9 62%)}
+#flow .mn-steps{margin-top:18px}
+#flow .mn-step{position:relative;margin-top:34px;padding:28px 24px 24px;border:2px solid currentColor;border-radius:10px;background:var(--mn-white);color:var(--mn-navy);text-align:center}
+#flow .mn-step::before{content:none}
+#flow .mn-step:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:-23px;transform:translateX(-50%);border-left:9px solid transparent;border-right:9px solid transparent;border-top:10px solid var(--mn-navy)}
+#flow .mn-stepno{position:absolute;top:-16px;left:50%;transform:translateX(-50%);display:inline-flex;gap:.35em;align-items:baseline;margin:0;padding:4px 16px;border-radius:999px;background:var(--mn-navy);color:#fff;font-size:15px;letter-spacing:.12em;white-space:nowrap}
+#flow .mn-stepno span,#flow .mn-stepno b{font-size:15px;letter-spacing:.12em;font-weight:500}
+#flow .mn-step .mn-t{margin:0 0 10px;font-weight:700;color:var(--mn-navy);line-height:1.8}
+#flow .mn-step p:not(.mn-stepno){margin:0;font-size:16px;line-height:1.9;color:var(--mn-ink)}
+#flow .mn-step .mn-ph{width:100%;max-width:none;margin:16px 0 0;aspect-ratio:3/2;height:auto;object-fit:cover;border-radius:6px}
+#flow .mn-step .mn-ph.ct{aspect-ratio:auto;max-height:260px;object-fit:contain;background:none}
+#flow .mn-note{margin-top:44px;text-align:center;font-size:15px}
+@media(min-width:600px){
+#flow .mn-step{display:grid;grid-template-columns:1fr 300px;grid-template-areas:"t i" "p i";column-gap:24px;align-content:center;text-align:left;padding:32px 28px 28px}
+#flow .mn-step .mn-t{grid-area:t;align-self:end}
+#flow .mn-step p:not(.mn-stepno){grid-area:p;align-self:start}
+#flow .mn-step .mn-ph{grid-area:i;margin:0;aspect-ratio:4/3;align-self:center}
+#flow .mn-step .mn-ph.ct{aspect-ratio:auto}
+#flow .mn-step:nth-child(2){grid-template-columns:300px 1fr;grid-template-areas:"i t" "i p"}
+}
 
 /* ===== ITEM ===== */
 .mn-pre{margin-top:4px}
@@ -2883,11 +2910,11 @@ src="https://www.facebook.com/tr?id=954407957033133&ev=PageView&noscript=1"
   <div class="wrap">
     <header class="mn-head nojp rv"><p class="mn-label"><span class="mn-kw">ワークショップの流れ</span><span class="mn-en">FLOW</span></p></header>
     <p class="mn-time rv"><span class="mn-time-lb">所要時間</span><b>60〜90<i>分</i></b><span class="nb">（各時間1組さま限定）</span></p>
-    <p class="mn-flow-lead rv"><span class="nb">1組ずつのご案内なので、</span><span class="nb">カフェでおしゃべりするような</span><span class="nb">感覚で楽しめます。</span></p>
+    <p class="mn-flow-lead rv"><span class="nb">1組ずつのご案内なので、</span><span class="nb"><span class="fl-wh">カフェでおしゃべりするような</span></span><span class="nb"><span class="fl-wh">感覚</span>で楽しめます。</span></p>
     <ol class="mn-steps">
-      <li class="mn-step rv"><p class="mn-stepno"><span>STEP</span><b>1</b></p><h3 class="mn-t"><span class="nb">ようこそ！</span><span class="nb">リラックスしてスタート</span></h3><p><span class="nb">受付後は</span><span class="nb">キッズスペースの</span><span class="nb">すぐ横のテーブルへ。</span><span class="nb">お子さま用に</span><span class="nb">お絵描きのペンと紙も</span><span class="nb">ご用意しています。</span></p><img class="mn-ph ls r" src="assets/img/fv/fv04_750.webp" srcset="assets/img/fv/fv04_750.webp 750w, assets/img/fv/fv04_1080.webp 1080w" sizes="(max-width:750px) 100vw, 640px" alt="ワークショップを行う町田本社の打ち合わせスペース" width="750" height="1333" loading="lazy" decoding="async"></li>
-      <li class="mn-step rv"><p class="mn-stepno"><span>STEP</span><b>2</b></p><h3 class="mn-t"><span class="nb">おしゃべりしながら</span><span class="nb">準備シートに記入</span></h3><p><span class="nb">まずは丸をひとつ</span><span class="nb">つけるところから！</span><span class="nb">今の暮らしや</span><span class="nb">理想の住まいについて</span><span class="nb">話しながら、</span><span class="nb">迷ったところは</span><span class="nb">ハウジングアドバイザーが</span><span class="nb">サポートします。</span></p><img class="mn-ph ls r" src="assets/img/fv/fv03_750.webp" srcset="assets/img/fv/fv03_750.webp 750w, assets/img/fv/fv03_1080.webp 1080w" sizes="(max-width:750px) 100vw, 640px" alt="準備シートにペンで書き込んでいる手元" width="750" height="1333" loading="lazy" decoding="async"></li>
-      <li class="mn-step rv"><p class="mn-stepno"><span>STEP</span><b>3</b></p><h3 class="mn-t"><span class="nb">理想の間取りを描いて、</span><span class="nb">お持ち帰り！</span></h3><p><span class="nb">「キッチンはここかな？」と、</span><span class="nb">方眼ページに</span><span class="nb">大まかな部屋の配置を</span><span class="nb">描いてみましょう。</span><span class="nb">完成したら</span><span class="nb">準備シートごと</span><span class="nb">お持ち帰り！</span></p><img class="mn-ph ls ct r" src="assets/img/collage/ai08_plan_sheet.webp" alt="方眼紙に手描きした間取りと鉛筆・消しゴムの線画イラスト" width="480" height="413" loading="lazy" decoding="async"></li>
+      <li class="mn-step rv"><p class="mn-stepno"><span>STEP</span><b>1</b></p><h3 class="mn-t"><span class="nb">ようこそ！</span><span class="nb fl-mk">リラックスしてスタート</span></h3><p><span class="nb">受付後は</span><span class="nb">キッズスペースの</span><span class="nb">すぐ横のテーブルへ。</span><span class="nb">お子さま用に</span><span class="nb">お絵描きのペンと紙も</span><span class="nb">ご用意しています。</span></p><img class="mn-ph ls r" src="assets/img/fv/fv04_750.webp" srcset="assets/img/fv/fv04_750.webp 750w, assets/img/fv/fv04_1080.webp 1080w" sizes="(max-width:599px) calc(100vw - 80px), 300px" alt="ワークショップを行う町田本社の打ち合わせスペース" width="750" height="1333" loading="lazy" decoding="async"></li>
+      <li class="mn-step rv"><p class="mn-stepno"><span>STEP</span><b>2</b></p><h3 class="mn-t"><span class="nb">おしゃべりしながら</span><span class="nb fl-mk">準備シートに記入</span></h3><p><span class="nb">まずは丸をひとつ</span><span class="nb">つけるところから！</span><span class="nb">今の暮らしや</span><span class="nb">理想の住まいについて</span><span class="nb">話しながら、</span><span class="nb">迷ったところは</span><span class="nb">ハウジングアドバイザーが</span><span class="nb">サポートします。</span></p><img class="mn-ph ls r" src="assets/img/fv/fv03_750.webp" srcset="assets/img/fv/fv03_750.webp 750w, assets/img/fv/fv03_1080.webp 1080w" sizes="(max-width:599px) calc(100vw - 80px), 300px" alt="準備シートにペンで書き込んでいる手元" width="750" height="1333" loading="lazy" decoding="async"></li>
+      <li class="mn-step rv"><p class="mn-stepno"><span>STEP</span><b>3</b></p><h3 class="mn-t"><span class="nb fl-mk">理想の間取りを描いて、</span><span class="nb">お持ち帰り！</span></h3><p><span class="nb">「キッチンはここかな？」と、</span><span class="nb">方眼ページに</span><span class="nb">大まかな部屋の配置を</span><span class="nb">描いてみましょう。</span><span class="nb">完成したら</span><span class="nb">準備シートごと</span><span class="nb">お持ち帰り！</span></p><img class="mn-ph ls ct r" src="assets/img/collage/ai08_plan_sheet.webp" alt="方眼紙に手描きした間取りと鉛筆・消しゴムの線画イラスト" width="480" height="413" loading="lazy" decoding="async"></li>
     </ol>
     <p class="mn-note rv"><span class="nb">※もっと話を聞きたい方、</span><span class="nb">土地探しや見学を</span><span class="nb">ご希望の方は、</span><span class="nb">終了後に</span><span class="nb">お気軽にお声がけください。</span></p>
   </div>
