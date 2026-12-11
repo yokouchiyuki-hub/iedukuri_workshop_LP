@@ -2469,8 +2469,8 @@ body #fv.mn-sec,body #about.mn-sec,body #cta2.mn-sec,body #safe.mn-sec,body #flo
 .mn-sec:is(#peek,#safe,#flow,#access,#info,#faq) .mn-h2 .mn-strip{padding:0;background:none}
 .mn-sec:is(#peek,#safe,#flow,#access,#info,#faq) .mn-h2,.mn-sec:is(#peek,#safe,#flow,#access,#info,#faq) .mn-h2 .mn-strip{font-size:var(--mn-fs-lead);letter-spacing:var(--mn-ls-lead);text-align:left}
 @media(min-width:600px){#about .mn-ck-ttl{font-size:22px}}  /* 2026-12-10 design-tuner の依頼で PC は 22px */
-#safe .mn-safe-ok{position:absolute;z-index:2;left:calc(69% - 120px);top:163px;width:240px;height:auto;pointer-events:none}
-@media(max-width:599px){#safe .mn-safe-ok{left:auto;right:14px;top:262px;width:170px}}  /* スマホは動画の右、写真の上の空いた所に小さく */  /* 2026-12-11 design-tuner の依頼：「大丈夫」の手書き文字を写真の右上に（PCは中心が左から69%・上から約225px） */
+#safe .mn-safe-ok{position:absolute;z-index:2;left:365px;top:160px;width:240px;height:auto;pointer-events:none}
+@media(max-width:599px){#safe .mn-safe-ok{left:auto;right:14px;top:220px;width:170px}}  /* スマホは動画の右、写真の上の空いた所に小さく */  /* 2026-12-11 design-tuner の依頼：「大丈夫」の吹き出しを写真の男性の顔の右横に（しっぽが顔を指す）。写真の上の見出し文は削除 */
 #about .mn-checks,#safe .mn-checks{display:grid;gap:10px;border:0}
 #about .mn-checks li,#safe .mn-checks li{align-items:center;padding:14px 16px;border:0;background:var(--mn-white)}  /* 2026-12-11 design-tuner の依頼で「安心のお約束」のチェックも白い枠に（家づくりワークショップとは と同じ形・全幅） */
 #about .mn-checks svg,#safe .mn-checks svg{width:24px;height:24px;margin-top:0;padding:3px;border:1.5px solid var(--mn-navy);box-sizing:border-box}
@@ -2489,7 +2489,7 @@ body #fv.mn-sec,body #about.mn-sec,body #cta2.mn-sec,body #safe.mn-sec,body #flo
 .mn-safe-media figure.acc-movie .acc-video{max-width:none}
 .mn-safe-media .mn-cut{position:relative;flex:0 1 38%;max-width:200px;margin-left:-8%}
 @media(min-width:600px){.mn-safe-media figure.acc-movie .acc-video{display:none}}  /* 2026-12-10 design-tuner でデザイナーさんが Delete（PCだけ動画を出さない） */
-@media(min-width:600px){#safe .wrap{display:flex;flex-direction:column}#safe .mn-head{order:0;position:relative;z-index:1}#safe .mn-safe-media{order:1;position:relative;z-index:0;margin:-85px 0 0 -4px}#safe .mn-checks{order:2;margin-top:63px}#safe .mn-safe-end{order:3}.mn-safe-media .mn-cut{flex:none;width:679px;height:446px;max-width:none;margin-left:0;object-fit:cover;object-position:50% 0%;transform:translate(-44.5px,-7.3px) scale(1.14);transform-origin:50% 50%;clip-path:inset(33.8px 2.7px 21px 80.7px)}}  /* 2026-12-10 design-tuner の依頼：写真を photo-28-2 に差し替え／PCは見出しに少し重ねて 679×446（上から73px）、見出しは写真の上の階層、チェックの文章は写真の下40pxから／写真の中の切り取り（114%に拡大・位置）もパネルどおりに固定 */
+@media(min-width:600px){#safe .wrap{display:flex;flex-direction:column}#safe .mn-head{order:0;position:relative;z-index:1}#safe .mn-safe-media{order:1;position:relative;z-index:0;margin:-23px 0 0 -4px}#safe .mn-checks{order:2;margin-top:63px}#safe .mn-safe-end{order:3}.mn-safe-media .mn-cut{flex:none;width:679px;height:446px;max-width:none;margin-left:0;object-fit:cover;object-position:50% 0%;transform:translate(-44.5px,-7.3px) scale(1.14);transform-origin:50% 50%;clip-path:inset(33.8px 2.7px 21px 80.7px)}}  /* 2026-12-10 design-tuner の依頼：写真を photo-28-2 に差し替え／PCは見出しに少し重ねて 679×446（上から73px）、見出しは写真の上の階層、チェックの文章は写真の下40pxから／写真の中の切り取り（114%に拡大・位置）もパネルどおりに固定 */
 .mn-sec .acc-video{display:block;width:100%;height:auto;aspect-ratio:9/16;border:0;border-radius:0;box-shadow:none;background:#e9e5df}
 .mn-safe-end{margin-top:36px;font-family:var(--font-min);font-weight:400;font-size:var(--mn-fs-sub);line-height:2.1;letter-spacing:.12em;color:var(--mn-navy)}
 
@@ -2864,13 +2864,13 @@ src="https://www.facebook.com/tr?id=954407957033133&ev=PageView&noscript=1"
 
 <section class="mn-sec" id="safe">
   <div class="wrap">
-    <header class="mn-head rv"><p class="mn-label"><span class="mn-kw">安心のお約束</span><span class="mn-en">SAFE</span></p><h2 class="mn-h2"><span class="mn-strip"><span class="nb">まだ何も</span><span class="nb">決まっていなくても</span><span class="nb">大丈夫！</span></span></h2></header>
+    <header class="mn-head rv"><p class="mn-label"><span class="mn-kw">安心のお約束</span><span class="mn-en">SAFE</span></p></header>
     <div class="mn-safe-media rv">
       <figure class="acc-movie"><video class="acc-video" src="assets/movie/kids_space_showroom.mp4" poster="assets/movie/kids_space_showroom_poster.webp" width="540" height="960" muted playsinline loop controls preload="none" aria-label="会場のキッズスペースと打ち合わせテーブルの様子の動画"></video></figure>
       <img class="mn-cut" src="assets/img/collage/photo-28-3.webp" alt="" width="1500" height="1000" loading="lazy" decoding="async">
     </div>
-    <img class="mn-safe-ok" src="assets/img/daizyoubu_text_bk.webp" alt="" width="536" height="274" loading="lazy" decoding="async">
-    <ul class="mn-checks rv"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><span class="nb">参加無料！</span><span class="nb">建てるかどうかも、</span><span class="nb">土地も予算も、</span><span class="nb">まだ決まっていなくてOK</span></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><span class="nb">手ぶらでOK！</span><span class="nb">お子さま連れも大歓迎</span><span class="nb">（すぐ隣でお絵描きできる</span><span class="nb">ペンと紙もご用意）</span></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><span class="mn-mk mk-draw"><span class="nb">持ち帰ったシートと</span><span class="nb">間取りラフは、</span><span class="nb">他社での打ち合わせにも</span><span class="nb">自由に使えます</span></span></span></li></ul>
+    <img class="mn-safe-ok" src="assets/img/daizyoubu_text_bk.webp" alt="まだ何も決まってなくて大丈夫です！" width="536" height="274" loading="lazy" decoding="async">
+    <ul class="mn-checks rv"><li><span><span class="nb">参加無料！</span><span class="nb">建てるかどうかも、</span><span class="nb">土地も予算も、</span><span class="nb">まだ決まっていなくてOK</span></span></li><li><span><span class="nb">手ぶらでOK！</span><span class="nb">お子さま連れも大歓迎</span><span class="nb">（すぐ隣でお絵描きできる</span><span class="nb">ペンと紙もご用意）</span></span></li><li><span><span class="mn-mk mk-draw"><span class="nb">持ち帰ったシートと</span><span class="nb">間取りラフは、</span><span class="nb">他社での打ち合わせにも</span><span class="nb">自由に使えます</span></span></span></li></ul>
     <p class="mn-safe-end rv"><span class="nb">迷ったときは</span><span class="nb">ハウジングアドバイザーが</span><span class="nb">そばでサポート！</span><br><span class="nb">しつこい営業や</span><span class="nb">迷惑なご連絡は</span><span class="nb">一切ありません。</span></p>
   </div>
 </section>
