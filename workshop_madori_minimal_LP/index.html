@@ -2548,6 +2548,7 @@ body #fv.mn-sec,body #about.mn-sec,body #cta2.mn-sec,body #cta3.mn-sec,body #saf
 .mn-sheets .p2{grid-column:2;grid-row:1}
 .mn-sheets .p3{grid-column:2;grid-row:2}
 .mn-sheets .p1{display:none}
+@media(max-width:599px){#peek .mn-sheets{grid-template-columns:repeat(3,1fr);gap:12px 8px;align-items:start}#peek .mn-sheets .cv{grid-column:1/-1;grid-row:1;width:64%;justify-self:center}#peek .mn-sheets .p1{display:block;grid-column:1;grid-row:2}#peek .mn-sheets .p2{grid-column:2;grid-row:2}#peek .mn-sheets .p3{grid-column:3;grid-row:2}}  /* 2026-12-11 design-tuner の依頼でスマホは表紙を上、見開き3つを下に小さく並べる */
 @media(min-width:600px){.mn-sheets{grid-template-columns:1fr calc(40.02% - 10.4px);align-items:start}.mn-sheets .cv{grid-row:1/4}.mn-sheets .p1{display:block;grid-column:2;grid-row:1}.mn-sheets .p2{grid-row:2}.mn-sheets .p3{grid-row:3}}  /* 2026-12-10 design-tuner の依頼で PC は右に STEP1〜3 の3枚を縦に並べ、3枚の高さの合計を表紙の高さにそろえる */
 .mn-quote{margin:40px 0 0;padding:4px 0 4px 18px;border-left:1px solid var(--mn-navy)}
 .mn-quote-lb{margin:0 0 6px;font-size:var(--mn-fs-small);letter-spacing:.2em;color:var(--mn-mute)}
