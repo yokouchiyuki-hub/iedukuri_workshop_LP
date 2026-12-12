@@ -2881,7 +2881,7 @@ src="https://www.facebook.com/tr?id=954407957033133&ev=PageView&noscript=1"
       <img class="cv" src="assets/img/sheet_cover.webp" alt="家づくり作戦会議 準備シートの表紙" width="595" height="842" loading="lazy" decoding="async">
       <img class="p1" src="assets/img/sheet_page1.webp" alt="準備シートの中のページ（STEP1）" width="1191" height="842" loading="lazy" decoding="async">
       <img class="p2" src="assets/img/sheet_page2.webp" alt="準備シートの中のページ（STEP2）" width="1191" height="842" loading="lazy" decoding="async">
-      <img class="p3" src="assets/img/madori.webp" alt="準備シートの中のページ<br>（間取りを書いてみよう！）" width="1191" height="842" loading="lazy" decoding="async">
+      <img class="p3" src="assets/img/madori.webp" alt="準備シートの中のページ（間取りを書いてみよう！）" data-cap="準備シートの中のページ&lt;br class=&quot;lbx-br&quot;&gt;（間取りを書いてみよう！）" width="1191" height="842" loading="lazy" decoding="async">
     </div>
     <!-- 2026-12-10 design-tuner の依頼で「記入例」のブロックを削除（いったん非表示）
     <div class="mn-quote rv">
@@ -4158,7 +4158,7 @@ defer(function(){
   /* 当日使うアイテム：準備シートの表紙・中のページをタップで拡大。＜＞で3枚を行き来できる */
   var sheets = [].slice.call(document.querySelectorAll('.mn-sheets img'));
   var sheetList = sheets.map(function(im){
-    return {src: im.getAttribute('src'), alt: im.alt, cap: im.alt, w: +im.getAttribute('width'), h: +im.getAttribute('height')};
+    return {src: im.getAttribute('src'), alt: im.alt, cap: im.getAttribute('data-cap') || im.alt, w: +im.getAttribute('width'), h: +im.getAttribute('height')};
   });
   sheets.forEach(function(im, i){
     tap(im, im.alt+'を拡大して見る', function(){ if(window.__lbxOpenList) window.__lbxOpenList(sheetList, i, im); });
