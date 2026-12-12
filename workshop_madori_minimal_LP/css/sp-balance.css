@@ -21,6 +21,8 @@
   #peek .mn-peek-tx { order: 2; margin-top: 32px; }
 
   /* ── 安心のお約束：四角の中と最後の文を、PC と同じくすっきり ── */
+  #safe .mn-head { position: relative; z-index: 1; }
+  #safe .mn-safe-media { margin-bottom: 24px; }
   #safe .mn-checks li { padding-left: 12px; padding-right: 12px; letter-spacing: .04em; }
   #safe .mn-safe-end { margin-top: 28px; font-size: 15px; letter-spacing: .06em; line-height: 2; }
 
@@ -40,11 +42,13 @@
   #info .mn-info dt { font-weight: 700; }
 
   /* ── よくあるご質問：PC と同じく、見出しは中央・女性は見出しの右 ── */
-  #faq .mn-qa-head { position: relative; }
+  #faq .mn-qa-head { position: relative; min-height: 0; }
   #faq .mn-label { text-align: center; }
   #faq .mn-label .mn-kw { margin-left: 0; padding-left: .7em; color: #81755f; }
   #faq .mn-label .mn-kw::before { left: -2px; border-left: 2px solid var(--mn-kw-line); }
-  #faq .mn-qa-head .mn-cut { position: absolute; right: 16px; top: -38px; width: 50px; max-width: none; height: auto; margin: 0; }
+  #faq .mn-qa-head .mn-cut { position: absolute; z-index: 1; left: calc(50% + 88px); top: -32px; width: 56px; max-width: none; height: auto; margin: 0; }
+
+  @media (max-width: 359px) { #faq .mn-qa-head .mn-cut { display: none; } }  /* 幅320pxなどの小さい画面は、縦書きの Q&A に重なるので出さない */
 
   /* ── 企業情報：PC と同じく、3つの数字は枠線なし・数字は1行に ── */
   #company .mn-co-badges { gap: 6px; }
