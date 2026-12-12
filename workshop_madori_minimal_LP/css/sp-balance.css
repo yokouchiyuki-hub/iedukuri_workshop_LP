@@ -1,0 +1,58 @@
+/* スマホ（〜599px）のバランス調整
+   2026-12-12：design-tuner で整えた PC 版をもとに、スマホも同じ見え方になるようにそろえたもの。
+   PC（600px〜）には効きません。index.html では tuner.css の直前に読み込みます。 */
+@media (max-width: 599px) {
+
+  /* ── セクションの上下の余白：PC と同じく、見出しを上に寄せて間延びをなくす ── */
+  body :is(#peek, #safe, #flow, #access, #info, #faq, #company) { --mn-pt: 56px; --mn-pb: 72px; }
+  body #about { --mn-pb: 64px; }
+
+  /* ── 見出し（白い枠）：PC と同じく本文より少し大きい程度に。7つとも同じ大きさ ── */
+  body .mn-sec:is(#peek, #safe, #flow, #access, #info, #faq, #company) .mn-label .mn-kw { font-size: 25px; }
+
+  /* ── 背景の色：PC と同じく、見出しの白い枠の真ん中から（安心のお約束・企業情報は上から） ── */
+  body #peek, body #flow, body #info { --mn-top: 83px; }
+  body #safe, body #company { --mn-top: 0px; }
+
+  /* ── 当日使うアイテム：PC と同じく、準備シートの画像 → 文章 の順 ── */
+  #peek .wrap { display: flex; flex-direction: column; }
+  #peek .mn-head { order: 0; }
+  #peek .mn-sheets { order: 1; margin-top: 28px; }
+  #peek .mn-peek-tx { order: 2; margin-top: 32px; }
+
+  /* ── 安心のお約束：四角の中と最後の文を、PC と同じくすっきり ── */
+  #safe .mn-checks li { padding-left: 12px; padding-right: 12px; letter-spacing: .04em; }
+  #safe .mn-safe-end { margin-top: 28px; font-size: 15px; letter-spacing: .06em; line-height: 2; }
+
+  /* ── ワークショップの流れ：PC と同じく、カードの文字は左揃え ── */
+  #flow .mn-step { padding: 30px 20px 20px; text-align: left; }
+  #flow .mn-step p:not(.mn-stepno) { font-size: 15px; letter-spacing: .06em; }
+
+  /* ── アクセス：線の四角を少し低く、動画は PC と同じ幅感に ── */
+  #access .mn-acc li { padding-top: 8px; padding-bottom: 8px; }
+  #access .mn-acc svg { width: 38px; height: 38px; }
+  #access .acc-row .acc-movie .acc-video { max-width: 240px; margin: 0 auto; }
+  #access .acc-row .acc-movie figcaption { text-align: center; }
+
+  /* ── ワークショップの詳細：PC と同じく、項目名は太字・いちばん上の線なし ── */
+  #info .mn-info > div { padding: 14px 0; }
+  #info .mn-info > div:first-of-type { border-top: 0; }
+  #info .mn-info dt { font-weight: 700; }
+
+  /* ── よくあるご質問：PC と同じく、見出しは中央・女性は見出しの右 ── */
+  #faq .mn-qa-head { position: relative; }
+  #faq .mn-label { text-align: center; }
+  #faq .mn-label .mn-kw { margin-left: 0; padding-left: .7em; color: #81755f; }
+  #faq .mn-label .mn-kw::before { left: -2px; border-left: 2px solid var(--mn-kw-line); }
+  #faq .mn-qa-head .mn-cut { position: absolute; right: 16px; top: -38px; width: 50px; max-width: none; height: auto; margin: 0; }
+
+  /* ── 企業情報：PC と同じく、3つの数字は枠線なし・数字は1行に ── */
+  #company .mn-co-badges { gap: 6px; }
+  #company .mn-co-badges li { padding: 12px 2px; border-style: none; }
+  #company .mn-co-badges small { letter-spacing: 0; }
+  #company .mn-co-badges b { font-size: 21px; letter-spacing: 0; white-space: nowrap; }
+  #company .mn-co-badges .u { margin-left: 1px; letter-spacing: 0; }
+  #company .mn-co-badges b.sm { font-size: 16px; }
+  #company .mn-co-info { margin-top: 40px; }
+  #info .mn-label .mn-kw, #info .mn-label .mn-kw-sub { color: #81755f; }
+}
