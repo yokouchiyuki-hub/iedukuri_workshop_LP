@@ -4,3 +4,10 @@
    本体CSSへ統合するときは design-tuner/AI.md の「統合」の手順に従ってください。
    「dt-auto」のコメントは、デザイナーさんの操作を見た目に反映するためにパネルが自動で付けた指定です（note が意図）。 */
 
+
+@media (max-width: 599px) {
+  span.nb.mn-wave:nth-of-type(10), span.nb.mn-wave.mn-wave-2 {
+    /* dt-move: {"vw":390,"x":0,"y":-34} */
+    translate: 0px -34px !important;
+  }
+}
