@@ -3,18 +3,3 @@
    デザイナーさんがブラウザで調整した値です。AI は勝手に消したり戻したりしないでください。
    本体CSSへ統合するときは design-tuner/AI.md の「統合」の手順に従ってください。
    「dt-auto」のコメントは、デザイナーさんの操作を見た目に反映するためにパネルが自動で付けた指定です（note が意図）。 */
-
-
-@media (max-width: 599px) {
-  #cta3 {
-    padding-top: 36px !important;
-  }
-  #cta3 > div.wrap {
-    /* dt-move: {"vw":375,"x":0,"y":16} */
-    translate: 0px 16px !important;
-  }
-  figure.acc-movie.rv > figcaption {
-    position: relative !important;
-    z-index: 1 !important;
-  }
-}
