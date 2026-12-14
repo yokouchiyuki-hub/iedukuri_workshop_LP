@@ -15,4 +15,7 @@
   div.hz-slide:nth-of-type(1) > picture > img {
     object-position: 50% 100% !important;
   }
+  img.mn-ph.ls.ct {
+    object-position: 50% 57.5% !important;
+  }
 }
