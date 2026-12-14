@@ -3218,11 +3218,12 @@ src="https://www.facebook.com/tr?id=954407957033133&ev=PageView&noscript=1"
         </div>
 
         <div class="fld" data-fld="people">
-          <p class="lbl" id="l-people">参加人数<span class="opt">任意</span></p>
+          <p class="lbl" id="l-people">参加人数<span class="req">必須</span></p>
           <div class="row2" role="group" aria-labelledby="l-people">
-            <div><label class="slbl" for="f-adult">大人</label><select class="inp" id="f-adult" name="adult"><option value="">選択</option><option value="1名">1名</option><option value="2名">2名</option><option value="3名">3名</option><option value="4名">4名</option><option value="5名以上">5名以上</option></select></div>
-            <div><label class="slbl" for="f-kids">お子さま</label><select class="inp" id="f-kids" name="kids"><option value="">選択</option><option value="0名">0名</option><option value="1名">1名</option><option value="2名">2名</option><option value="3名">3名</option><option value="4名以上">4名以上</option></select></div>
+            <div><label class="slbl" for="f-adult">大人</label><select class="inp" id="f-adult" name="adult" required aria-describedby="e-people"><option value="">選択</option><option value="1名">1名</option><option value="2名">2名</option><option value="3名">3名</option><option value="4名">4名</option><option value="5名以上">5名以上</option></select></div>
+            <div><label class="slbl" for="f-kids">お子さま</label><select class="inp" id="f-kids" name="kids" required aria-describedby="e-people"><option value="">選択</option><option value="0名">0名</option><option value="1名">1名</option><option value="2名">2名</option><option value="3名">3名</option><option value="4名以上">4名以上</option></select></div>
           </div>
+          <p class="err" id="e-people" role="alert" hidden></p>
         </div>
 
         <div class="fld kk-checks">
@@ -3854,9 +3855,9 @@ function initForm(){
   /* --- 項目ごとのチェック（エラー文を返す。OKなら ''） --- */
   /* 画面の並び順。メール確認欄はなくした（送るときは同じ値を email_confirm に入れる） */
   /* 住所は来場予約のため非表示（2026-11-29）。予約システム側で住所が必須なら要調整（zip/pref/city/street のチェックは外してある） */
-  var KEYS = ['date1','date2','name','kana','tel','email','consent'];
+  var KEYS = ['date1','date2','name','kana','tel','email','people','consent'];   /* 2026-12-14 参加人数も必須に */
   var GROUP = {
-    date1:[$('f-date1-btn') || F.date1, F.time1], date2:[$('f-date2-btn') || F.date2, F.time2],   /* 2026-12-14 日付はカレンダーのボタン（エラー時の赤枠・フォーカス先） */
+    people:[F.adult, F.kids], date1:[$('f-date1-btn') || F.date1, F.time1], date2:[$('f-date2-btn') || F.date2, F.time2],   /* 2026-12-14 日付はカレンダーのボタン（エラー時の赤枠・フォーカス先） */
     name:[F.name1, F.name2], kana:[F.kana1, F.kana2], tel:[F.tel], email:[F.email], zip:[F.zip], pref:[F.pref],
     city:[F.city], street:[F.street], consent:[F.consent]
   };
@@ -3875,6 +3876,7 @@ function initForm(){
     name:function(){
       return (F.name1.value.trim() && F.name2.value.trim()) ? '' : 'お名前（姓・名）を入力してください';
     },
+    people:function(){ return (F.adult.value && F.kids.value) ? '' : '参加人数（大人・お子さま）を選択してください'; },   /* 2026-12-14 ユーザー指示で必須に。お子さまがいない場合は「0名」 */
     kana:function(){
       var a = toHira(F.kana1.value), b = toHira(F.kana2.value);
       if(!a || !b) return 'ふりがな（せい・めい）を入力してください';   /* 2026-12-14 ユーザー指示で必須に（前は任意） */
