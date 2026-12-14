@@ -2766,6 +2766,19 @@ src="https://www.facebook.com/tr?id=954407957033133&ev=PageView&noscript=1"
 .dtgrid select[hidden]{display:none!important}
 /* 2026-12-14 フォーム上の「ご希望の日時を選んで送信してください…」は背景色なし（ユーザー指示） */
 html body .fpop .f-reqnote.f-reqnote-plain{background:none;padding-left:0;padding-right:0}
+/* 2026-12-14 送信中の表示：家の線画が下から塗りつぶされていく */
+.snd{display:none;position:fixed;inset:0;z-index:200;background:#F6F2E5}
+.snd.open{display:flex;align-items:center;justify-content:center}
+.snd-in{text-align:center;padding:24px}
+.snd-house{display:block;width:120px;height:auto;margin:0 auto 22px;overflow:visible}
+.snd-line{fill:none;stroke:#2B3250;stroke-width:1.2;stroke-linejoin:round}
+.snd-wave{fill:#ACBCCC;animation:sndWave 1.2s linear infinite}
+.snd-rise{animation:sndRise 2.4s ease-in-out infinite}
+@keyframes sndWave{from{transform:translateX(0)}to{transform:translateX(30px)}}
+@keyframes sndRise{0%{transform:translateY(44px)}75%,100%{transform:translateY(-6px)}}
+.snd-ttl{font-family:var(--font-min);font-size:20px;letter-spacing:.2em;color:#2B3250;margin:0 0 8px}
+.snd-tx{font-size:15px;line-height:1.8;letter-spacing:.08em;color:#3A3A3C;margin:0}
+@media(prefers-reduced-motion:reduce){.snd-wave,.snd-rise{animation:none}.snd-rise{transform:translateY(-6px)}}
 @media(min-width:600px){.dp-day{aspect-ratio:auto;height:46px;width:100%}}
 .dp-panel{margin-top:8px;padding:12px 10px;background:#fff;border:1px solid #d8d0c6;border-radius:10px;box-shadow:0 8px 24px rgba(20,20,20,.14)}
 .dp-panel[hidden]{display:none}
@@ -3295,6 +3308,19 @@ html body .fpop .f-reqnote.f-reqnote-plain{background:none;padding-left:0;paddin
 <!-- ===== 画面下の追従CTAバー（FV内のCTAボタンが見えなくなったら表示／フォームが見えたら隠す） ===== -->
 <div class="sticky" id="sticky" aria-hidden="true">
   <a class="btn-cta" href="#form"><span class="btn-badge" aria-hidden="true">無料</span><span class="btn-txt"><span class="nb">参加希望日を</span><span class="nb">選ぶ</span></span><svg class="btn-ic" aria-hidden="true"><use href="#i-pen"/></svg></a>
+</div>
+
+<!-- ===== 送信中の表示（2026-12-14：家の線画が下から塗りつぶされていくアニメーション。SVGは 注文住宅HP の「アセット 197.svg」） ===== -->
+<div class="snd" id="sendingPop" role="status" aria-live="polite" aria-hidden="true">
+  <div class="snd-in">
+    <svg class="snd-house" viewBox="-1 -1 56.41 45.45" aria-hidden="true">
+      <defs><clipPath id="sndClip"><path d="M53.13,20.61l-9.9-7.89c.06-.1.09-.22.09-.35V3.06c0-.42-.34-.75-.75-.75h-3.57c-.42,0-.75.34-.75.75v5.69L28.47.94c-.74-.59-1.8-.59-2.54,0L1.27,20.61c-1.51,1.2-.66,3.63,1.27,3.63h8.53v18.71h32.26v-18.71h8.53c1.93,0,2.78-2.43,1.27-3.63Z"/></clipPath></defs>
+      <g clip-path="url(#sndClip)"><g class="snd-rise"><path class="snd-wave" d="M-60,4 q7.5,-4 15,0 t15,0 t15,0 t15,0 t15,0 t15,0 t15,0 t15,0 t15,0 t15,0 t15,0 V60 H-60 Z"/></g></g>
+      <path class="snd-line" d="M53.13,20.61l-9.9-7.89c.06-.1.09-.22.09-.35V3.06c0-.42-.34-.75-.75-.75h-3.57c-.42,0-.75.34-.75.75v5.69L28.47.94c-.74-.59-1.8-.59-2.54,0L1.27,20.61c-1.51,1.2-.66,3.63,1.27,3.63h8.53v18.71h32.26v-18.71h8.53c1.93,0,2.78-2.43,1.27-3.63Z"/>
+    </svg>
+    <p class="snd-ttl">送信中です</p>
+    <p class="snd-tx"><span class="nb">画面を閉じずに、</span><span class="nb">そのままお待ちください</span></p>
+  </div>
 </div>
 
 <!-- ===== 入力内容の確認モーダル ===== -->
@@ -4005,7 +4031,7 @@ function initForm(){
     /* 確認用フォルダ（URLに _preview/ を含む）では送信しない。画面の流れ（サンクス表示など）だけ確認できる */
     if(/_preview\//.test(location.pathname) || /\.github\.io$/.test(location.hostname)){   /* GitHub Pages の確認用URL（2026-12-14 追加）でも送信しない */
       alert('確認用ページのため、実際には送信されません。');
-      return;
+      return false;
     }
     var f = document.createElement('form');
     f.method = 'post'; f.action = action; f.acceptCharset = 'UTF-8'; f.style.display = 'none';
@@ -4027,12 +4053,13 @@ function initForm(){
     cfmSubmit.disabled = true;
     cfmSubmitTxt.textContent = '送信中…';
     var frame = $('formSubmitFrame'), moved = false;
-    function goThanks(){ if(moved) return; moved = true; location.href = 'thanks/'; }
+    var shownAt = Date.now();
+    function goThanks(){ if(moved) return; var wait = 1800 - (Date.now() - shownAt); if(wait > 0){ setTimeout(goThanks, wait); return; } moved = true; location.href = 'thanks/'; }   /* 送信中のアニメーションは最低1.8秒見せる */
     if(RESERVE.id){
       /* GTMイベント（送信直前に） */
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({event:'form_submit', lpName:LP_NAME});
-      postTo(SEND_URL, pairs, 'formSubmitFrame');
+      if(postTo(SEND_URL, pairs, 'formSubmitFrame') === false) setTimeout(goThanks, 2500);   /* 確認用URLでは送らないので、少し見せてから thanks/ へ */
       /* ★送信直後に移動しないこと（送信が中断して申込みが届かない）。iframe の load ＝送信完了で移動。 */
       if(frame) frame.addEventListener('load', goThanks, {once:true});
       setTimeout(goThanks, 20000);   /* 応答が極端に遅いときの保険 */
@@ -4043,8 +4070,15 @@ function initForm(){
     }
     closeConfirm(false);
     closeFormPopup(false);
-    openThanks();
+    openSending();   /* 2026-12-14 送信中は家のアニメーションを出し、送信が終わったら thanks/ へ（LP内の完了表示の代わり） */
   }
+  function openSending(){
+    var s = $('sendingPop');
+    if(!s){ openThanks(); return; }
+    s.classList.add('open'); s.setAttribute('aria-hidden', 'false'); popLock();
+  }
+  /* ブラウザの「戻る」で送信中の画面のまま戻ってきたときは、読み込み直してフォームを使える状態に戻す */
+  window.addEventListener('pageshow', function(e){ if(e.persisted && sending) location.reload(); });
 
   /* --- ポップアップ共通（確認モーダル／LP内サンクス）：×・Esc・背景タップで閉じる。
          閉じたらスクロール固定を解除し、フォーカスを開く前の要素に戻す --- */
