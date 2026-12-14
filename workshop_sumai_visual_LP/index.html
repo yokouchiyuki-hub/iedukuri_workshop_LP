@@ -2843,6 +2843,7 @@ src="https://www.facebook.com/tr?id=954407957033133&ev=PageView&noscript=1"
             <div><label class="sr" for="f-time1">第1希望の時間</label><select class="inp" id="f-time1" name="time1" required aria-describedby="e-date1"><option value="">時間</option></select></div>
           </div>
           <p class="hint" id="h-date">※各時間1組さま限定です</p>
+          <p class="hint" id="h-closed" hidden></p>
           <p class="hint">※Webでのお申し込みは、ご希望日の<span class="nb">前日18時までです。</span>当日のお申し込み、日時の変更やキャンセルは、<span class="nb">お電話 <a href="tel:0120021541" style="white-space:nowrap">0120-021-541</a> へ</span><span class="nb">（受付 9:30-18:00／</span><span class="nb">火・水曜定休）</span></p>
           <p class="err" id="e-date1" role="alert" hidden></p>
         </div>
@@ -3121,6 +3122,13 @@ var RESERVE = { id:'36034', free_contents_name:'家づくりワークショッ�
 var TEL_REQUIRED = true;   // 予約システムは電話番号必須
 /* 希望日の選択肢：days＝開催曜日（0=日 1=月 2=火 3=水 4=木 5=金 6=土）、slots＝時間枠、weeks＝何週間先まで（明日以降のみ表示） */
 var KINYUKAI = { days:[4,5,6,0], slots:['10:00','13:00','15:00'], weeks:8, from:1, cutoff:18 };   // from＝何日後から選べるか（1＝明日以降）。cutoff＝前日の締め切り時刻（18＝前日18時までWebで申し込める。モデルハウスと同じ。2026-11-29 ユーザー指示）
+/* 休業期間 [開始, 終了, 理由]（23期 年間カレンダーより）。期間中の日は希望日の選択肢に出さない */
+var CLOSED_PERIODS = [
+  ['2026-12-26', '2027-01-03', '冬期休業のため'],
+  ['2027-05-04', '2027-05-09', 'GW休業のため'],
+  ['2027-08-09', '2027-08-15', '夏期休業のため']
+];
+function closedPeriodOf(ymd){ for(var i = 0; i < CLOSED_PERIODS.length; i++){ if(ymd >= CLOSED_PERIODS[i][0] && ymd <= CLOSED_PERIODS[i][1]) return CLOSED_PERIODS[i]; } return null; }
 var LP_NAME = 'workshop_sumai';    // GTM識別用（head の dataLayer と同じ値）
 
 /* ===== 初期化キュー：重い初期化は描画後に1件ずつ別タスクで実行（TBT対策） ===== */
@@ -3449,11 +3457,22 @@ function initForm(){
   var dayList = [], today = new Date(); today.setHours(12, 0, 0, 0);
   for(var di = minOffset(); di <= KINYUKAI.weeks * 7; di++){
     var dd = new Date(today.getTime()); dd.setDate(today.getDate() + di);
-    if(KINYUKAI.days.indexOf(dd.getDay()) < 0) continue;
+    if(KINYUKAI.days.indexOf(dd.getDay()) < 0) continue; if(closedPeriodOf(dd.getFullYear() + '-' + p2(dd.getMonth() + 1) + '-' + p2(dd.getDate()))) continue;
     dayList.push({v: dd.getFullYear() + '-' + p2(dd.getMonth() + 1) + '-' + p2(dd.getDate()), t: (dd.getMonth() + 1) + '月' + dd.getDate() + '日（' + WD[dd.getDay()] + '）'});
   }
   function addOpt(sel, v, t){ var o = document.createElement('option'); o.value = v; o.textContent = t; sel.appendChild(o); }
-  [F.date1, F.date2].forEach(function(sel){ dayList.forEach(function(d){ addOpt(sel, d.v, d.t); }); });
+  /* 選べる期間にかかる休業期間を、希望日の下に注意書きで出す */
+(function(){
+  var el = document.getElementById('h-closed'); if(!el) return;
+  var from = new Date(today.getTime()); from.setDate(today.getDate() + minOffset());
+  var to = new Date(today.getTime()); to.setDate(today.getDate() + KINYUKAI.weeks * 7);
+  var f = from.getFullYear() + '-' + p2(from.getMonth() + 1) + '-' + p2(from.getDate()), t = to.getFullYear() + '-' + p2(to.getMonth() + 1) + '-' + p2(to.getDate());
+  function lb(s){ var d = new Date(+s.slice(0,4), +s.slice(5,7) - 1, +s.slice(8,10)); return (d.getMonth() + 1) + '/' + d.getDate() + '(' + WD[d.getDay()] + ')'; }
+  var txt = [];
+  CLOSED_PERIODS.forEach(function(p){ if(p[1] >= f && p[0] <= t) txt.push('※<b>' + lb(p[0]) + '〜' + lb(p[1]) + '</b>は' + p[2] + 'お申し込みいただけません'); });
+  if(txt.length){ el.innerHTML = txt.join('<br>'); el.hidden = false; }
+})();
+[F.date1, F.date2].forEach(function(sel){ dayList.forEach(function(d){ addOpt(sel, d.v, d.t); }); });
   [F.time1, F.time2].forEach(function(sel){ KINYUKAI.slots.forEach(function(s){ addOpt(sel, s, s + '〜'); }); });
   function selText(sel){ return sel.value ? sel.options[sel.selectedIndex].textContent : ''; }
   var btn = $('submitBtn');
