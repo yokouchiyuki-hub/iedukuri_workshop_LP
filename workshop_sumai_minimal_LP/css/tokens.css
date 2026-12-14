@@ -1,0 +1,62 @@
+:root {
+  /* フォント */
+  --font: YuGothic,"Yu Gothic",Meiryo,"メイリオ","MS PGothic","ＭＳ Ｐゴシック",sans-serif; /* 本文フォント */
+  --font-min: YakuHanMP,"游明朝","Yu Mincho","游明朝体","YuMincho","ヒラギノ明朝 Pro W3","Hiragino Mincho Pro","HiraMinProN-W3","Hiragino Mincho ProN","HGS明朝E","ＭＳ Ｐ明朝","MS PMincho","Noto Serif JP",serif; /* 見出し・リード文の明朝フォント */
+  --font-hand: "Yomogi",var(--font); /* 手書き風フォント（大きな見出し） */
+  --font-en: "Outfit",var(--font); /* 英字・数字フォント */
+
+  /* 文字サイズ */
+  --mn-fs-body: 15px; /* 本文 */
+  --mn-fs-lead: 15px; /* FV下のリード文 */
+  --mn-fs-kw: clamp(30px,8.6vw,44px); /* 手書き見出し（大） */
+  --mn-fs-h2: clamp(16px,4.6vw,22px); /* 見出し（明朝） */
+  --mn-fs-sub: 17px; /* 小見出し・まとめ・引用 */
+  --mn-fs-t: 18px; /* ステップ・項目のタイトル */
+  --mn-fs-num: 34px; /* 数字（01・STEP） */
+  --mn-fs-small: 15px; /* ラベル・注記・ピル */
+  --mn-fs-badge: 15px; /* FV下のバッジ */
+  --hz-h1: 18px; /* FV写真の上のキャッチコピー */
+
+  /* 色 */
+  --mn-ink: #3A3A3C; /* 本文の文字色 */
+  --mn-navy: #2B3250; /* メインの紺（見出し・線・アイコン） */
+  --mn-mute: #8A8580; /* 注記の文字色 */
+  --mn-base: #fff; /* ページの地の色 */
+  --mn-cream: #F6F2E5; /* クリーム（背景） */
+  --mn-beige: #EBE0D3; /* ベージュ（背景） */
+  --mn-taupe: #E1D1C5; /* トープ（背景・マーカー） */
+  --mn-rose: #D4BABF; /* ローズ（背景・見出しの線） */
+  --mn-blue: #ACBCCC; /* ブルーグレー（背景・見出しの線） */
+  --mn-line: #EBE0D3; /* 細い区切り線 */
+  --mn-about-band: #E5F0F9; /* ABOUT の背景帯 */
+  --mn-hand-color: #5E7591; /* FVの手書き文字の色 */
+  --mn-cta-bg: #FFF1E6; /* ボタンの背景 */
+  --mn-cta-line: #543618; /* ボタンの枠線・矢印 */
+  --mn-cta-text: #3E2611; /* ボタンの文字色 */
+
+  /* 余白 */
+  --mn-pad: 20px; /* 左右の余白 */
+  --mn-pt: 88px; /* セクション上の余白 */
+  --mn-pb: 104px; /* セクション下の余白 */
+  --mn-top: 176px; /* 見出しの上の白い部分（背景帯の始まり） */
+
+  /* 行間 */
+  --mn-lh: 2.1; /* 本文の行間 */
+  --mn-ls: .08em; /* 本文の字間 */
+  --mn-ls-lead: .1em; /* リード文の字間 */
+}
+
+@media (min-width: 600px) {
+  :root {
+    --mn-fs-body: 16px;
+    --mn-fs-lead: 16px;
+    --mn-fs-badge: 16px;
+    --hz-h1: 30px;
+    --mn-pad: 40px;
+    --mn-pt: 120px;
+    --mn-pb: 136px;
+    --mn-top: 208px;
+    --mn-ls: .12em;
+    --mn-ls-lead: .14em;
+  }
+}
