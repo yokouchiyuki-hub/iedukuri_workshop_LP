@@ -25,6 +25,7 @@ window.__isLocal = (function(){
       || /\.(local|test)$/.test(h)
       || /^192\.168\./.test(h) || /^10\./.test(h)
       || /^172\.(1[6-9]|2\d|3[01])\./.test(h)
+      || /\.github\.io$/.test(h)   /* GitHub Pages の確認用URL（2026-12-14 追加）でも計測タグ・CV計測を動かさない */
       || /_preview\//.test(location.pathname);   /* 確認用フォルダ（例 /lp/zyunbi_sheet_preview/）でも計測タグ・CV計測を動かさない */
 })();
 window.dataLayer = window.dataLayer || [];

@@ -30,6 +30,7 @@ window.__isLocal = (function(){
       || /\.(local|test)$/.test(h)
       || /^192\.168\./.test(h) || /^10\./.test(h)
       || /^172\.(1[6-9]|2\d|3[01])\./.test(h)
+      || /\.github\.io$/.test(h)   /* GitHub Pages の確認用URL（2026-12-14 追加）でも計測タグ・CV計測を動かさない */
       || /_preview\//.test(location.pathname);   /* 確認用フォルダ（例 /lp/zyunbi_sheet_preview/）でも計測タグ・CV計測を動かさない */
 })();
 if(window.__isLocal && window.console && console.info){
@@ -3871,7 +3872,7 @@ function initForm(){
 
   function postTo(action, pairs, target){
     /* 確認用フォルダ（URLに _preview/ を含む）では送信しない。画面の流れ（サンクス表示など）だけ確認できる */
-    if(/_preview\//.test(location.pathname)){
+    if(/_preview\//.test(location.pathname) || /\.github\.io$/.test(location.hostname)){   /* GitHub Pages の確認用URL（2026-12-14 追加）でも送信しない */
       alert('確認用ページのため、実際には送信されません。');
       return;
     }
