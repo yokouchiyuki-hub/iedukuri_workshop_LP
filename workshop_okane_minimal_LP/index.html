@@ -3111,10 +3111,10 @@ src="https://www.facebook.com/tr?id=954407957033133&ev=PageView&noscript=1"
         </div>
 
         <div class="fld" data-fld="kana">
-          <label class="lbl" for="f-kana1">ふりがな<span class="sr">（せい）</span><span class="opt">任意</span></label>
+          <label class="lbl" for="f-kana1">ふりがな<span class="sr">（せい）</span><span class="req">必須</span></label>
           <div class="row2">
-            <input class="inp" type="text" id="f-kana1" name="kana1" placeholder="せい" autocomplete="off" aria-describedby="e-kana">
-            <div><label class="sr" for="f-kana2">ふりがな（めい）</label><input class="inp" type="text" id="f-kana2" name="kana2" placeholder="めい" autocomplete="off" aria-describedby="e-kana"></div>
+            <input class="inp" type="text" id="f-kana1" name="kana1" placeholder="せい" autocomplete="off" required aria-describedby="e-kana">
+            <div><label class="sr" for="f-kana2">ふりがな（めい）</label><input class="inp" type="text" id="f-kana2" name="kana2" placeholder="めい" autocomplete="off" required aria-describedby="e-kana"></div>
           </div>
           <p class="err" id="e-kana" role="alert" hidden></p>
         </div>
@@ -3876,7 +3876,7 @@ function initForm(){
     },
     kana:function(){
       var a = toHira(F.kana1.value), b = toHira(F.kana2.value);
-      if(!a && !b) return '';   /* 任意（予約フォーム id=36034 と同じ）。入力があればひらがなかチェック */
+      if(!a || !b) return 'ふりがな（せい・めい）を入力してください';   /* 2026-12-14 ユーザー指示で必須に（前は任意） */
       var ok = /^[ぁ-ゖゝゞー]*$/;
       return (ok.test(a) && ok.test(b)) ? '' : 'ふりがなはひらがなで入力してください';
     },
