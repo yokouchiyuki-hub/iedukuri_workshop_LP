@@ -2544,7 +2544,7 @@ body #fv.mn-sec,body #about.mn-sec,body #cta2.mn-sec,body #cta3.mn-sec,body #saf
 #flow .mn-step .mn-t{grid-area:t;align-self:end}
 #flow .mn-step p:not(.mn-stepno){grid-area:p;align-self:start}
 #flow .mn-step .mn-ph{grid-area:i;margin:0;aspect-ratio:4/3;align-self:center}
-#flow .mn-step .mn-ph.ct{aspect-ratio:auto}
+#flow .mn-step .mn-ph.ct{aspect-ratio:4/3;max-height:none;object-fit:cover;object-position:50% 60%;background:none}  /* 2026-12-14 STEP3の写真もSTEP1・2と同じ枠（4:3）で切り抜く */
 #flow .mn-step:nth-child(2){grid-template-columns:300px 1fr;grid-template-areas:"i t" "i p"}
 }
 
