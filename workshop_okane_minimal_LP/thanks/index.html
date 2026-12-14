@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="theme-color" content="#1f98ad">
+<meta name="theme-color" content="#2B3250">
 <link rel="icon" href="../assets/img/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/img/favicon-192.png">
@@ -208,6 +208,37 @@ body{background:linear-gradient(to bottom,var(--paper) 0 340px,var(--sky) 340px 
 .totop{background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.14)}
 .totop svg{stroke:var(--teal-ink)}
 .totop:focus-visible{box-shadow:0 0 0 3px var(--teal)}
+</style>
+<style>/* ===== 2026-12-14 サンクスページをLPの色・トーンにそろえる（ユーザー指示）：紺の明朝見出し・クリームと青グレーの地・LPと同じ茶色の枠のボタン ===== */
+:root{--paper:#f6f6f4;--sky:#E5F0F9;--cream:#F6F2E5;--mint-50:#eef2f6;--mint-100:#dfe6ee;--teal:#5b7597;--teal-key:#5b7597;--teal-ink:#2B3250;--teal-dark:#2B3250;--on-teal:#fff;--text:#3A3A3C;--text-soft:#3A3A3C;--note:#8A8580}
+body{background:linear-gradient(to bottom,#f6f6f4 0 340px,#F6F2E5 340px 100%);color:#3A3A3C;letter-spacing:.08em}
+.ty-card{border-radius:0}
+.stepbar li,.stepbar li:not(.now){background:#dfe6ee;color:#2B3250}
+.stepbar li.now{background:#2B3250;color:#fff}
+.ty-check{background:#2B3250;box-shadow:0 0 0 7px #E5F0F9}
+.ty-ttl{font-family:var(--font-min);font-weight:400;font-size:clamp(22px,6.2vw,28px);letter-spacing:.12em;line-height:1.7;color:#2B3250;transform:none}
+.ty-ttl::after{width:56%;height:2px;margin:10px auto 0;background:linear-gradient(90deg,#D4BABF,#ACBCCC);-webkit-mask:none;mask:none}
+.ty-lead{color:#3A3A3C}
+.ty-fam::before{background:#E5F0F9}
+.ty-deliver{background:#F6F2E5}
+.ty-deliver-ttl{color:#2B3250;letter-spacing:.14em}
+.ty-dl dt{font-family:var(--font);font-weight:700;color:#2B3250;letter-spacing:.1em;border-bottom:2px solid #ACBCCC}
+.ty-dl dd{color:#3A3A3C}
+.ty-map{color:#5b7597}
+.ty-telbox{border:1px solid #2B3250;border-radius:2px}
+.ty-telbox a{color:#2B3250}
+.ty-telbox .hours,.ty-telnote{color:#8A8580}
+.ty-thanks,.ty-more-ttl{color:#2B3250}
+.ty-more{border-top:1px solid #EBE0D3}
+.ty-link{border:1px solid #2B3250;border-radius:2px;color:#2B3250}
+@media(hover:hover){.ty-link:hover,.ty-telbox a.ty-contact:hover{background:#eef2f6}}
+.ty-back{min-height:56px;padding:12px 30px;border:3px solid #543618;border-radius:12px;background:#FFF1E6;color:#3E2611;font-weight:700;letter-spacing:.08em;box-shadow:3.2px 3.2px 0 1.6px #ccc}
+.ty-back:active{transform:translate(2px,2px);box-shadow:1px 1px 0 1px #ccc}
+@media(hover:hover){.ty-back:hover{background:#ffe8d6}}
+.totop,.totop span{color:#333}
+.totop{background:#fff;border:1px solid #333;border-radius:2px;box-shadow:none}
+.totop svg{stroke:#333}
+.totop:focus-visible{box-shadow:0 0 0 3px #5b7597}
 </style>
 <link rel="stylesheet" href="../css/tuner.css">
 <!-- Meta Pixel Code -->
