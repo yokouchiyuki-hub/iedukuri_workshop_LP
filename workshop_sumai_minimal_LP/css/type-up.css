@@ -19,7 +19,6 @@ html body .cfm-ttl,
 html body .ty-ttl,
 html body .ty-deliver-ttl,
 html body .ty-more-ttl{font-family:var(--font-min-b);font-weight:600}
-html body .hz-h1 .hand{font-family:"Klee One",var(--font-min-b);font-weight:600}
 html body .hz-h1{letter-spacing:.08em}
 
 @media(max-width:599px){
@@ -73,8 +72,9 @@ html body #access .acc-bus .acc-movie{max-width:none;margin:0;padding:20px 0 0;t
 html body #access .acc-bus .acc-movie .acc-video{width:100%;max-width:220px;margin:0 auto}
 html body #access .acc-bus .acc-movie figcaption{text-align:center}
 
-/* ── FVのキーワード：手書き風の書体は600が一番太いので、輪郭を足して太字に ── */
-html body .hz-h1 .hand{-webkit-text-stroke:.045em currentColor;paint-order:stroke fill}
+/* ── FVのキーワード：前後の文字と同じ明朝・太さ・大きさ（色と波線はそのまま） ── */
+html body .hz-h1 .hand{font-family:var(--font-min-b);font-weight:600;font-size:1em;letter-spacing:inherit;line-height:inherit;margin:0}
+html body .hz-h1 .hand .cl-hand-mk{left:0;width:calc(100% - .08em);height:.36em;bottom:.02em}
 
 /* ── 明朝の読みもの（リード文・各章の導入・4つの項目）：明朝のまま太く ── */
 html body .mn-lead,
