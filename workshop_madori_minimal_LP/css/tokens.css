@@ -15,7 +15,7 @@
   --mn-fs-num: 34px; /* 数字（01・STEP） */
   --mn-fs-small: 15px; /* ラベル・注記・ピル */
   --mn-fs-badge: 15px; /* FV下のバッジ */
-  --hz-h1: min(20px,5.4vw); /* FV写真の上のキャッチコピー */
+  --hz-h1: min(22px,5.87vw); /* FV写真の上のキャッチコピー */
 
   /* 色 */
   --mn-ink: #3A3A3C; /* 本文の文字色 */
