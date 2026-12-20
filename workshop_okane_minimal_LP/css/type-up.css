@@ -118,4 +118,5 @@ html body .ty-hero .ty-lead,html body p.ty-thanks{font-size:clamp(16px,4.53vw,17
   html body #safe .mn-checks li{padding-left:8px;padding-right:8px}
 }
 @media(max-width:340px){html body .mn-badges li{letter-spacing:-.04em;padding-left:0;padding-right:0}html body #access p.ar-car{letter-spacing:-.04em}}
-@media(max-width:599px){html body #about .mn-head .mn-about-guide{translate:8px 0}}  /* 大きくした文字と手が触れないように */
+@media(max-width:599px){html body #about .mn-head .mn-about-guide{translate:8px 10px}}
+@media(min-width:600px){html body #about .mn-head .mn-about-guide{translate:14px 0}}  /* 大きくした文字と手が触れないように */
