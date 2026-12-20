@@ -1,0 +1,159 @@
+/* 文字を読みやすくする調整（2026-12-20 ユーザー指示）
+   ・タイトルの明朝は太く（600）・大きく
+   ・読ませる文章は、ABOUT の「ハウジングアドバイザーと準備シートを埋めて、…」の見せ方
+     （ゴシック・太さ500・本文色）にそろえる
+   ・全体に +2px
+   本文などの大きさは css/tokens.css の数値で変えています。ここには、個別に数値が書かれていた所だけを置きます。
+   index.html では css/tuner.css（デザイナーさんの調整）の直前に読み込みます。 */
+:root{
+  --font-min-b:YakuHanMP,"游明朝","Yu Mincho","游明朝体","YuMincho","Hiragino Mincho ProN","Hiragino Mincho Pro","Noto Serif JP",serif; /* 太い明朝（W3固定の名前を外したもの） */
+}
+
+/* ── タイトル：太い明朝 ── */
+html body .hz-h1,
+html body .mn-label .mn-kw,
+html body .mn-label .mn-kw span,
+html body #about p.mn-ck-ttl,
+html body #closing .mn-h2,
+html body #closing .mn-h2 .mn-strip,
+html body .sc .sc-ttl,
+html body .fpop .form-ttl{font-family:var(--font-min-b);font-weight:600}
+html body .hz-h1 .hand{font-family:"Klee One",var(--font-min-b);font-weight:600}
+html body .hz-h1{letter-spacing:.08em}
+
+/* ── 読ませる文章：基準の見せ方 ── */
+html body .mn-lead,
+html body .mn-sec:not(#closing) .mn-head .mn-h2,
+html body .mn-sec:not(#closing) .mn-h2 .mn-strip,
+html body #peek .mn-peek-tx .mn-h2,
+html body #safe .mn-safe-end,
+html body #safe .mn-safe-end .mn-wave,
+html body #safe .mn-safe-end .mn-wave .nb,
+html body .mn-badges li,
+html body .sc .sc-sub,
+html body .sc li{font-family:var(--font);font-weight:500;font-size:var(--mn-fs-body);letter-spacing:var(--mn-ls);color:var(--mn-ink)}
+html body .mn-lead,
+html body .mn-sec:not(#closing) .mn-h2,
+html body #safe .mn-safe-end{line-height:var(--mn-lh)}
+html body .mn-badges li{letter-spacing:.04em}
+html body #faq .mn-ans p{font-weight:500}
+html body #flow .mn-step p:not(.mn-stepno){font-size:var(--mn-fs-body);letter-spacing:var(--mn-ls);color:var(--mn-ink)}
+html body #company .mn-co-info dd{font-size:var(--mn-fs-body);letter-spacing:.04em}
+
+/* ── 小さな文字も +2px ── */
+html body .cta-micro,
+html body .cta-note,
+html body #flow .mn-time-lb,
+html body #flow .mn-time .nb,
+html body #flow .mn-note,
+html body #access .acc-map,
+html body .ft,
+html body .ft-tel,
+html body .ft a.ft-pp{font-size:17px}
+html body .mn-en{font-size:15px}
+html body .btn-cta .btn-txt{font-size:clamp(18px,5.1vw,21px)}
+html body .btn-cta .btn-free{font-size:16px}
+html body #safe .mn-safe-media .mn-safe-cap{font-size:16px}
+html body #company .mn-co-badges small{font-size:16px}
+html body #company .mn-co-badges .u{font-size:16px}
+
+/* ── お申し込みフォーム ── */
+html body .fpop .lbl,
+html body .fpop .slbl,
+html body .fpop .hint,
+html body .fpop .err,
+html body .fpop .f-reqnote,
+html body .fpop .form-note,
+html body .fpop .form-free,
+html body .fpop .dp-note{font-size:17px}
+html body .fpop .inp,
+html body .fpop .chk{font-size:18px}
+
+/* ── アクセス：町田駅からの行き方 ── */
+html body #access .acc-route{margin:0 0 44px;padding:26px 20px 24px;border:2px solid var(--mn-navy);border-radius:10px;background:#fff;color:var(--mn-ink)}
+html body #access .ar-ttl{margin:0 0 20px;font-family:var(--font-min-b);font-weight:600;font-size:21px;line-height:1.6;letter-spacing:.06em;text-align:center;color:var(--mn-navy)}
+html body #access .ar-ttl b{font-weight:600;font-size:1.3em;color:var(--mn-hand-color)}
+html body #access .ar-steps{margin:0;padding:0;list-style:none;counter-reset:ar}
+html body #access .ar-steps li{position:relative;counter-increment:ar;padding:0 0 22px 46px;font-size:var(--mn-fs-body);line-height:1.8;letter-spacing:.04em}
+html body #access .ar-steps li::before{content:counter(ar);position:absolute;left:0;top:0;z-index:1;width:30px;height:30px;border-radius:50%;background:var(--mn-navy);color:#fff;font:500 16px/30px var(--font-en);text-align:center;letter-spacing:0}
+html body #access .ar-steps li:not(:last-child)::after{content:"";position:absolute;left:14px;top:30px;bottom:0;width:2px;background:var(--mn-blue)}
+html body #access .ar-steps li:last-child{padding-bottom:0}
+html body #access .ar-steps b{font-weight:700;color:var(--mn-navy)}
+html body #access .ar-lines{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:8px 0 0}
+html body #access .ar-lines dt{align-self:center;padding:0 10px;border-radius:4px;background:var(--mn-about-band);font-weight:700;color:var(--mn-navy)}
+html body #access .ar-lines dd{margin:0}
+html body #access .ar-note{margin:20px 0 0;padding:14px 0 0;border-top:1px solid var(--mn-line);font-size:16px;line-height:1.8;letter-spacing:.04em;color:#6b6661}
+
+@media(max-width:599px){
+  :root{--hz-h1:min(20px,5.4vw)}
+  html body .mn-sec:is(#peek,#safe,#flow,#access,#info,#faq,#company) .mn-label .mn-kw{font-size:min(27px,7.2vw)}
+  html body #about p.mn-ck-ttl{font-size:min(19px,5.1vw);letter-spacing:.08em}
+  html body #closing .mn-h2{font-size:min(19px,5.1vw);letter-spacing:.08em}
+  html body #safe .mn-safe-end{letter-spacing:.06em}
+  html body #safe .mn-checks li{font-size:min(17px,4.5vw)}
+}
+@media(min-width:600px){
+  html body .mn-sec:is(#about,#peek,#safe,#flow,#access,#info,#faq,#company) .mn-label .mn-kw{font-size:32px}
+  html body #about p.mn-ck-ttl,html body #closing .mn-h2{font-size:24px}
+  html body #about .mn-about-tx p:first-child{font-size:19px}
+  html body #access .acc-route{padding:32px 44px 28px}
+  html body #access .ar-ttl{font-size:25px}
+}
+@media(min-width:751px){
+  html body .sc .sc-ttl{font-size:clamp(20px,1.8vw,25px)}
+  html body .sc .sc-sub,html body .sc li{font-size:clamp(15px,1.2vw,17px);letter-spacing:.02em}
+  html body .sc .btn-cta .btn-txt{font-size:17px}
+}
+
+/* ── 大きくした分の収まり（改行・イラストとの重なり） ── */
+html body #faq .mn-qa details .mn-ans p,
+html body #faq details .mn-ans p{font-weight:500}
+@media(max-width:599px){
+  html body .mn-badges li{font-size:min(17px,4.3vw);letter-spacing:0;padding-left:0;padding-right:0}
+  html body #fv .cta-hand-2{font-size:min(16px,4.2vw);letter-spacing:0}
+  html body #about .mn-kw-long{font-size:min(24px,calc((100vw - 40px) / 14.2))}
+  html body #about .mn-head .mn-h2 .mn-strip{letter-spacing:.02em}
+  html body #peek .mn-peek-tx .mn-h2,html body #peek .mn-peek-tx .mn-pre{letter-spacing:.02em}
+  html body #safe .mn-safe-media .mn-safe-cap{font-size:15px}
+  html body #company .mn-co-badges small,html body #company .mn-co-badges .u{font-size:15px}
+  html body #access .acc-route{margin-bottom:68px}
+}
+@media(min-width:600px){
+  html body .mn-lead,html body #flow .mn-flow-lead{letter-spacing:.04em}
+  html body #about .mn-head .mn-h2 .mn-strip{letter-spacing:.04em}
+  html body #about .mn-ck li,html body #about li{letter-spacing:.06em}
+  html body #flow .mn-step p:not(.mn-stepno){letter-spacing:.06em}
+  html body #access .acc-row .acc-movie figcaption{font-size:16px;letter-spacing:0}
+  html body #access .acc-route{margin-top:44px}
+}
+
+/* 人物のイラスト：大きくなった文字にかぶらないよう、少し外へ */
+@media(max-width:599px){
+  html body #about .mn-head .mn-about-guide{width:126px;translate:10px 22px}
+  html body #peek .mn-peek-tx .mn-peek-yubi{width:86px;translate:10px 0}
+  html body #company .mn-co-info dd{font-size:16px;letter-spacing:.02em}
+}
+@media(max-width:359px){
+  html body #about .mn-head .mn-about-guide,html body #peek .mn-peek-tx .mn-peek-yubi,html body #closing img.mn-go{display:none}
+}
+@media(min-width:600px){
+  html body #about .mn-head .mn-about-guide{translate:44px 0}
+  html body #peek .mn-peek-tx .mn-peek-yubi{translate:24px 0}
+}
+@media(min-width:600px){html body #flow .mn-step p:not(.mn-stepno){letter-spacing:.02em}}
+
+/* ── サンクスページ（thanks/index.html） ── */
+html body .ty-ttl,html body .ty-deliver-ttl,html body .ty-more-ttl{font-family:var(--font-min-b);font-weight:600}
+html body .ty-lead,html body .ty-thanks{font-family:var(--font);font-weight:500;font-size:17px;letter-spacing:.06em}
+html body .ty-telnote,html body .ty-deliver dt,html body .ty-telbox .hours{font-size:16px}
+html body .ty-deliver dd,html body .ty-telbox p,html body .ty-more a.ty-link,html body a.ty-back{font-size:17px}
+html body .ty-deliver a.ty-map{font-size:16px;letter-spacing:0;white-space:nowrap}
+html body .cfm-ttl{font-family:var(--font-min-b);font-weight:600}
+@media(max-width:599px){
+  html body a.ty-back{font-size:16px;letter-spacing:.02em;white-space:nowrap;padding-left:10px;padding-right:10px}
+  html body .fpop .form-free{font-size:16px;white-space:nowrap}
+}
+@media(max-width:599px){html body #closing img.mn-go{translate:12px 0}}
+@media(min-width:600px){html body #closing .mn-h2{letter-spacing:.1em}html body #closing img.mn-go{translate:10px 0}}
+@media(min-width:751px){html body .side-nav a{font-size:15px;letter-spacing:0}}
+@media(min-width:600px) and (max-width:700px){html body #flow .mn-step p:not(.mn-stepno){font-size:16px}html body #flow .mn-step .mn-t{font-size:18px;letter-spacing:.04em}}

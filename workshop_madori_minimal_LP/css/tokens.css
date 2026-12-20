@@ -6,16 +6,16 @@
   --font-en: "Outfit",var(--font); /* 英字・数字フォント */
 
   /* 文字サイズ */
-  --mn-fs-body: 15px; /* 本文 */
-  --mn-fs-lead: 15px; /* FV下のリード文 */
+  --mn-fs-body: 17px; /* 本文 */
+  --mn-fs-lead: 17px; /* FV下のリード文 */
   --mn-fs-kw: clamp(30px,8.6vw,44px); /* 手書き見出し（大） */
-  --mn-fs-h2: clamp(16px,4.6vw,22px); /* 見出し（明朝） */
-  --mn-fs-sub: 17px; /* 小見出し・まとめ・引用 */
-  --mn-fs-t: 18px; /* ステップ・項目のタイトル */
-  --mn-fs-num: 34px; /* 数字（01・STEP） */
-  --mn-fs-small: 15px; /* ラベル・注記・ピル */
-  --mn-fs-badge: 15px; /* FV下のバッジ */
-  --hz-h1: 18px; /* FV写真の上のキャッチコピー */
+  --mn-fs-h2: clamp(18px,5.1vw,24px); /* 見出し（明朝） */
+  --mn-fs-sub: 19px; /* 小見出し・まとめ・引用 */
+  --mn-fs-t: 20px; /* ステップ・項目のタイトル */
+  --mn-fs-num: 36px; /* 数字（01・STEP） */
+  --mn-fs-small: 17px; /* ラベル・注記・ピル */
+  --mn-fs-badge: 17px; /* FV下のバッジ */
+  --hz-h1: 20px; /* FV写真の上のキャッチコピー */
 
   /* 色 */
   --mn-ink: #3A3A3C; /* 本文の文字色 */
@@ -48,10 +48,10 @@
 
 @media (min-width: 600px) {
   :root {
-    --mn-fs-body: 16px;
-    --mn-fs-lead: 16px;
-    --mn-fs-badge: 16px;
-    --hz-h1: 30px;
+    --mn-fs-body: 18px;
+    --mn-fs-lead: 18px;
+    --mn-fs-badge: 18px;
+    --hz-h1: 32px;
     --mn-pad: 40px;
     --mn-pt: 120px;
     --mn-pb: 136px;
