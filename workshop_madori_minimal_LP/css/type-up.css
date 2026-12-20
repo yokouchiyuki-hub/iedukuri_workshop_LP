@@ -86,3 +86,36 @@ html body #safe p.mn-safe-end .mn-wave,
 html body #safe p.mn-safe-end .mn-wave .nb,
 html body .ty-hero .ty-lead,
 html body p.ty-thanks{font-family:var(--font-min-b);font-weight:600}
+
+/* ── 読ませる文章を16〜17pxに（2026-12-20。※の注釈・ラベルは元の15pxのまま）。字間を詰めて、1行の長さ（改行・イラストとの距離）は変えない ── */
+html body{--rd-min:clamp(16px,4.53vw,17px);--rd-min-ls:0;--rd-go:16px;--rd-go-ls:.02em}
+@media(min-width:600px){html body{--rd-min:17px;--rd-min-ls:.075em;--rd-go:17px;--rd-go-ls:.05em}}
+html body .mn-lead,
+html body .mn-sec:is(#about,#peek,#access) .mn-h2,
+html body .mn-sec:is(#about,#peek,#access) .mn-h2 .mn-strip,
+html body #safe p.mn-safe-end,
+html body #safe p.mn-safe-end .mn-wave .nb{font-size:var(--rd-min);letter-spacing:var(--rd-min-ls)}
+html body .mn-badges li{font-size:var(--rd-go);letter-spacing:.02em}
+html body #about .mn-about-tx p,
+html body #peek .mn-peek-tx .mn-pre,
+html body #flow p.mn-flow-lead,
+html body #flow .mn-step p:not(.mn-stepno),
+html body #about .mn-about-ck li,
+html body #safe .mn-checks li,
+html body #safe .mn-checks li .nb,
+html body #access .ar-steps li,
+html body #access p.ar-car,
+html body #info dd,
+html body #faq summary,
+html body #faq .mn-qa details .mn-ans p,
+html body #faq .mn-ans p,
+html body #company p.mn-co-lead,
+html body #closing p.mn-closing-tx{font-size:var(--rd-go);letter-spacing:var(--rd-go-ls)}
+html body .ty-hero .ty-lead,html body p.ty-thanks{font-size:clamp(16px,4.53vw,17px);letter-spacing:.03em}
+@media(max-width:599px){
+  html body #access .ar-steps li,html body #access p.ar-car{letter-spacing:0}
+  html body #safe .mn-checks li,html body #safe .mn-checks li .nb{letter-spacing:0}
+  html body #safe .mn-checks li{padding-left:8px;padding-right:8px}
+}
+@media(max-width:340px){html body .mn-badges li{letter-spacing:-.04em;padding-left:0;padding-right:0}html body #access p.ar-car{letter-spacing:-.04em}}
+@media(max-width:599px){html body #about .mn-head .mn-about-guide{translate:8px 0}}  /* 大きくした文字と手が触れないように */
