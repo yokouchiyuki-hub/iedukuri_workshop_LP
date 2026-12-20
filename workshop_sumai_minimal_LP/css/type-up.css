@@ -61,3 +61,8 @@ html body #access .ar-car{margin:0;font-size:var(--mn-fs-body);line-height:1.9;l
 html body #access .ar-car .nb{display:block}
 html body #access .acc-car .ar-note{text-align:center}
 @media(min-width:600px){html body #access .acc-route.acc-car{margin-bottom:44px}}
+/* 車の簡単な地図（SVG） */
+html body #access .ar-map{display:block;width:100%;max-width:360px;height:auto;margin:0 auto 14px}
+html body #access .ar-map-t{font-family:var(--font);font-size:16px;font-weight:500;letter-spacing:.01em;fill:var(--mn-ink)}
+html body #access .ar-km{display:inline-block}
+@media(max-width:374px){html body #access .ar-map{width:calc(100% + 24px);margin-left:-12px;margin-right:-12px}html body #access .ar-map-t{font-size:17.2px;letter-spacing:-.03em}}
