@@ -53,3 +53,11 @@ html body #access .ar-note{margin:20px 0 0;padding:14px 0 0;border-top:1px solid
   html body #access .ar-ttl{font-size:25px}
 }
 html body #access .ar-steps .nb{display:inline-block}
+
+/* 車での行き方（バスの枠の下） */
+html body #access .acc-route{margin-bottom:16px}
+html body #access .acc-route.acc-car{margin-top:0;margin-bottom:68px}
+html body #access .ar-car{margin:0;font-size:var(--mn-fs-body);line-height:1.9;letter-spacing:.04em;text-align:center}
+html body #access .ar-car .nb{display:block}
+html body #access .acc-car .ar-note{text-align:center}
+@media(min-width:600px){html body #access .acc-route.acc-car{margin-bottom:44px}}
